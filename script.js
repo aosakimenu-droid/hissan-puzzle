@@ -1028,7 +1028,7 @@ function escapeHtml(value) {
 }
 
 function placeNameFromRight(index) {
-  return ["一の位", "十の位", "百の位", "千の位"][index] || `${index + 1}けた目`;
+  return ["一の位", "十の位", "百の位", "千の位", "万の位", "十万の位"][index] || `${index + 1}けた目`;
 }
 
 function digitCells(value, width) {
@@ -1049,7 +1049,11 @@ function makeInputCell(name, digit, position, meta = {}, extraClass = "") {
     `data-label="${escapeHtml(meta.label || "")}"`,
     `data-step="${escapeHtml(meta.step || "")}"`,
     `data-carry="${escapeHtml(meta.carry || "")}"`,
-    `data-multiply-memo="${escapeHtml(meta.multiplyMemo || "")}"`,
+    `data-task="${escapeHtml(meta.task || "")}"`,
+    `data-prompt="${escapeHtml(meta.prompt || "")}"`,
+    `data-tip="${escapeHtml(meta.tip || "")}"`,
+    `data-pair="${meta.pair ?? ""}"`,
+    `data-part="${escapeHtml(meta.part || "")}"`,
     `data-seq="${meta.seq ?? ""}"`,
   ];
 
@@ -1121,35 +1125,13 @@ function guideForInput(input) {
       ? { text: "まずは右のマス。1の位の「2」と「3」をかけよう。", carry: "2 × 3 はいくつ？ 下の数字ボタンで入れてみよう。" }
       : { text: "つぎは左のマス。10の位の「1」と「3」をかけよう。", carry: "1 × 3 はいくつ？ 右に書いた数字は、そのままで大丈夫。" };
   }
-  if (input.classList.contains("carry-input")) {
-    return {
-      text: "くり上がりを小さいマスに入れます。",
-      carry: "次の位の計算で、この小さい数を足します。",
-    };
-  }
-  if (input.closest(".quotient-row")) {
-    return {
-      text: "商を書くマスです。左から順番に、割る数が何回入るか考えます。",
-      carry: "まだ答えは見えません。頭の中で『何回入るかな』と試します。",
-    };
-  }
-  if (input.closest(".division-product-row")) {
-    return {
-      text: "かけ戻した数を書くマスです。掛け算の筆算と同じ順番で進めます。",
-      carry: "右のかけ算の手順を見ながら、繰り上がりも使って書きます。",
-    };
-  }
-  if (input.closest(".division-remainder-row")) {
-    return {
-      text: "ひいた後の数を書きます。次の数字をおろす時は、同じ行の右に続けます。",
-      carry: "ひいてから、次の位へ進みます。",
-    };
-  }
-  if (input.closest(".division-final-row")) {
-    return {
-      text: "最後のあまりを書きます。割る数より小さいか確認しましょう。",
-      carry: "ここでわり算の最後を整えます。",
-    };
+  if (input.dataset.task) {
+    const {task, prompt, tip, part, pair} = input.dataset;
+    const previous = state.steps[state.stepIndex - 1];
+    if (pair && previous?.dataset.pair === pair) {
+      return {task, text: part, carry: "同じ計算のつづきだよ。" + prompt};
+    }
+    return {task, text: prompt, carry: tip};
   }
   if (input.closest(".fill-equation")) {
     const product = input.dataset.product;
@@ -1158,15 +1140,6 @@ function guideForInput(input) {
     return {
       text: `${side}のかくれた数を考えます。${product}は${shown}がいくつ分かを探そう。`,
       carry: `${shown}の段を思い出して、${product}になるところを見つけます。`,
-    };
-  }
-  if (input.closest(".guided-row")) {
-    const calculation = (input.dataset.step || '').split(' = ')[0];
-    return {
-      text: /^\d+(?: [×+] \d+)+$/.test(calculation)
-        ? `${calculation} を計算して、オレンジのマスの位の数字を書こう。`
-        : "この段の答えを書くマスです。オレンジのマスの位を確かめて、数字を入れよう。",
-      carry: "答えが2けたになったら、十の位と一の位を分けて考えよう。",
     };
   }
   return {
@@ -1196,93 +1169,46 @@ function alignedText(value, width, endIndex) {
   return cells.join("");
 }
 
-function divisionMultiplyMemoHtml(divisor, quotientDigit) {
-  const multiplier = Number(quotientDigit);
-  const digits = String(divisor).split("").map(Number);
-  if (!Number.isFinite(multiplier) || multiplier < 0) return "";
-  if (multiplier === 0) {
-    return `
-      <div class="division-multiply-memo">
-        <span>かけ算の手順</span>
-        <strong>${divisor} × 0 = 0</strong>
-        <p>0回なので、下に書く数は0です。</p>
-      </div>
-    `;
-  }
-  let carry = 0;
-  const steps = [];
-  [...digits].reverse().forEach((digit, reverseIndex) => {
-    const total = digit * multiplier + carry;
-    const writeDigit = total % 10;
-    const nextCarry = Math.floor(total / 10);
-    const place = placeNameFromRight(reverseIndex);
-    const carryText = carry ? ` + くり上がり${carry}` : "";
-    const nextText = nextCarry ? `、${nextCarry}を小さいマスへ` : "";
-    steps.push(`${place}: ${multiplier} × ${digit}${carryText} = ${total} → ${writeDigit}を書く${nextText}`);
-    carry = nextCarry;
-  });
-  if (carry > 0) steps.push(`最後にくり上がりの${carry}を書く`);
-  return `
-    <div class="division-multiply-memo">
-        <span>かけ算の手順</span>
-      <strong>${divisor} × ${multiplier} = ${divisor * multiplier}</strong>
-      ${steps.map((step) => `<p>${step}</p>`).join("")}
-    </div>
-  `;
-}
-
-function divisionProductWork(divisor, quotientDigit, width, endIndex, startSeq, memoHtml) {
-  const product = divisor * quotientDigit;
-  const productText = alignedText(product, width, endIndex);
-  const productMetas = {};
-  const carryMetas = {};
-  const divisorDigits = String(divisor).split("").reverse().map(Number);
+// A column is one calculation. Its two digits may be recorded in either order.
+// Never allow the following column to begin before both cells are complete.
+function columnProductWork(value, multiplier, endIndex, startSeq, division = false, shift = 0) {
+  const products = {}, carries = {};
+  const digits = String(multiplier === 0 ? 0 : value).split("").reverse().map(Number);
   let carry = 0;
   let seq = startSeq;
-
-  divisorDigits.forEach((divisorDigit, digitIndex) => {
-    const total = divisorDigit * quotientDigit + carry;
-    const resultDigit = total % 10;
-    const nextCarry = Math.floor(total / 10);
-    const pos = endIndex - digitIndex;
-    const hasNextDivisorDigit = digitIndex < divisorDigits.length - 1;
-    const formula = carry
-      ? `${quotientDigit} × ${divisorDigit} + ${carry} = ${total}`
-      : `${quotientDigit} × ${divisorDigit} = ${total}`;
-
-    if (nextCarry > 0 && hasNextDivisorDigit) {
-      carryMetas[pos - 1] = {
-        answer: nextCarry,
-        step: `${formula}。${total}の十の位${nextCarry}を小さいマスに入れます。`,
-        carry: `次の位で、この${nextCarry}を足します。`,
-        multiplyMemo: memoHtml,
-        seq,
-      };
-      seq += 1;
-    }
-
-    if (nextCarry > 0 && !hasNextDivisorDigit) {
-      productMetas[pos - 1] = {
-        step: `${formula}。左にもう掛ける数がないので、${nextCarry}を大きいマスに書きます。`,
-        carry: `次に${resultDigit}を書けば、${divisor}×${quotientDigit}が完成です。`,
-        multiplyMemo: memoHtml,
-        seq,
-      };
-      seq += 1;
-    }
-
-    productMetas[pos] = {
-      step: `${formula}。このマスには${resultDigit}を書きます。`,
-      carry: nextCarry ? `${nextCarry}を次の位へ使います。` : "繰り上がりはありません。",
-      multiplyMemo: memoHtml,
-      seq,
-    };
-    seq += 1;
-    carry = nextCarry;
+  digits.forEach((digit, i) => {
+    const total = digit * multiplier + carry;
+    const ones = total % 10, tens = Math.floor(total / 10);
+    const pos = endIndex - i;
+    const memo = tens > 0 && i + 1 < digits.length;
+    const formula = `${multiplier === 0 ? value : digit} × ${multiplier}` + (carry ? ` ＋ ${carry}` : "");
+    const task = division ? "かける" : (shift ? `${shift + 1}段目・` : "") + placeNameFromRight(i + shift);
+    const offset = !i && shift ? `${placeNameFromRight(shift)}から始めよう。` : "";
+    const prompt = carry
+      ? `${digit} × ${multiplier} をしてから、メモの ${carry} を足そう。`
+      : `${offset}${formula} はいくつ？`;
+    const tip = memo ? "十の位を小さくメモして、一の位を下に書こう。"
+      : tens ? "今の答えを、左と右の大きなマスに書こう。"
+      : "オレンジのマスに数字を入れよう。";
+    const common = { task, prompt, tip, pair: tens ? seq : null };
+    const low = { ...common, part: "今の答えの一の位を、大きいマスに書こう。",
+      step: `${formula} = ${total}。一の位の ${ones} を大きいマスに書こう。` };
+    const high = { ...common, part: memo ? "十の位を小さいマスにメモしよう。" : "今の答えの十の位を左の大きいマスに書こう。",
+      step: `${formula} = ${total}。十の位の ${tens} を${memo ? "小さくメモしよう。" : "左の大きいマスに書こう。"}` };
+    if (memo) carries[pos - 1] = { ...high, answer:tens, seq:seq++ };
+    products[pos] = { ...low, seq:seq++ };
+    if (tens && !memo) products[pos - 1] = { ...high, seq:seq++ };
+    carry = tens;
   });
-
-  return { productText, productMetas, carryMetas, seq };
+  return { products, carries, seq };
 }
+
+function divisionProductWork(divisor, quotientDigit, width, endIndex, startSeq) {
+  const result = columnProductWork(divisor, quotientDigit, endIndex, startSeq, true);
+  return { productText: alignedText(divisor * quotientDigit, width, endIndex),
+    productMetas:result.products, carryMetas:result.carries, seq:result.seq };
+}
+
 function makeMultiplyProblem() {
   const level = state.level;
   let problemBase;
@@ -1406,67 +1332,30 @@ function multiplyMetas(problem) {
     carries: problem.partials.map(() => ({})),
     answer: {},
   };
-  const topDigits = String(problem.top).split("").reverse().map(Number);
-  const bottomDigits = String(problem.bottom).split("").reverse().map(Number);
   let seq = 0;
-
-  bottomDigits.forEach((bottomDigit, rowIndex) => {
-    const rowMetas = metas.partials[rowIndex];
-    const carryMetas = metas.carries[rowIndex];
-    let carry = 0;
-
-    topDigits.forEach((topDigit, topIndex) => {
-      const total = topDigit * bottomDigit + carry;
-      const resultDigit = total % 10;
-      const nextCarry = Math.floor(total / 10);
-      const pos = problem.width - 1 - rowIndex - topIndex;
-      const hasNextTopDigit = topIndex < topDigits.length - 1;
-      const formula = carry
-        ? `${bottomDigit} × ${topDigit} + ${carry} = ${total}`
-        : `${bottomDigit} × ${topDigit} = ${total}`;
-
-      if (nextCarry > 0 && hasNextTopDigit) {
-        carryMetas[pos - 1] = {
-          answer: nextCarry,
-          step: `${formula}。${total}の十の位${nextCarry}を小さいマスに入れます。`,
-          carry: `次の位で、この${nextCarry}を足します。`,
-          seq,
-        };
-        seq += 1;
-      }
-
-      if (nextCarry > 0 && !hasNextTopDigit) {
-        rowMetas[pos - 1] = {
-          step: `${formula}。左にもう掛ける数がないので、${nextCarry}を大きいマスに書きます。`,
-          carry: `次に${resultDigit}を書けば、この段が完成です。`,
-          seq,
-        };
-        seq += 1;
-      }
-
-      rowMetas[pos] = {
-        step: `${formula}。このマスには${resultDigit}を書きます。`,
-        carry: nextCarry ? `${nextCarry}を次の位へ使います。` : "繰り上がりはありません。",
-        seq,
-      };
-      seq += 1;
-      carry = nextCarry;
-    });
+  String(problem.bottom).split("").reverse().forEach((digit, row) => {
+    const result = columnProductWork(problem.top, Number(digit), problem.width - 1 - row, seq, false, row);
+    metas.partials[row] = result.products;
+    metas.carries[row] = result.carries;
+    seq = result.seq;
   });
 
   let carry = 0;
   for (let pos = problem.width - 1; pos >= 0; pos -= 1) {
-    const columnDigits = problem.partials
-      .map((partial) => padLeft(partial, problem.width)[pos])
-      .filter((digit) => digit && digit !== " ")
-      .map(Number);
-    if (columnDigits.length === 0 && carry === 0) continue;
+    // A shifted partial has empty cells to its right, not written zeroes.
+    const columnDigits = problem.rawPartials.map((v, i) =>
+      padLeft(v, problem.width - i)[pos]).filter(d => d && d !== " ").map(Number);
+    if (!columnDigits.length && !carry) continue;
     const sum = columnDigits.reduce((total, digit) => total + digit, carry);
-    const resultDigit = sum % 10;
     const nextCarry = Math.floor(sum / 10);
+    const terms = [...columnDigits, ...(carry ? [carry] : [])].join(" ＋ ");
+    const place = placeNameFromRight(problem.width - pos - 1);
     metas.answer[pos] = {
-      step: `${columnDigits.join(" + ")}${carry ? ` + 繰り上がり${carry}` : ""} = ${sum}。答えのこの位は${resultDigit}です。`,
-      carry: nextCarry ? `${nextCarry}を左の位へ繰り上げます。` : "次へ進みましょう。",
+      task: "たす・" + place,
+      prompt: columnDigits.length === 0 ? `くり上がった数を${place}に書こう。`
+        : columnDigits.length === 1 && !carry ? `${place}の数字を下にうつそう。` : `${terms} はいくつ？`,
+      tip: carry ? `右の位からのくり上がり ${carry} も入っているよ。` : "同じ位にある数字をたてに見よう。",
+      step: `${terms} = ${sum}。${place}に ${sum % 10} を書こう。` + (nextCarry ? `${nextCarry} を左の位に足そう。` : ""),
       seq,
     };
     seq += 1;
@@ -1626,14 +1515,16 @@ function divideWork(problem, width) {
     const remainder = current - product;
     quotientCells[index] = String(quotientDigit);
     quotientMetas[index] = {
+      task: "たてる",
+      prompt: `${current} の中に ${problem.divisor} は何回入る？`,
+      tip: `${problem.divisor} × □ が ${current} をこえないように、${placeNameFromRight(width-index-1)}に商を書こう。`,
       step: `${current}の中に${problem.divisor}は何回入るかな。${quotientDigit}回なので、商に${quotientDigit}を書きます。`,
       carry: `次は ${problem.divisor} × ${quotientDigit} を掛け算の筆算と同じ順番で下に書きます。`,
       seq,
     };
     seq += 1;
 
-    const productMultiplyMemo = divisionMultiplyMemoHtml(problem.divisor, quotientDigit);
-    const productWork = divisionProductWork(problem.divisor, quotientDigit, width, index, seq, productMultiplyMemo);
+    const productWork = divisionProductWork(problem.divisor, quotientDigit, width, index, seq);
     seq = productWork.seq;
     if (Object.keys(productWork.carryMetas).length > 0) {
       rows.push({
@@ -1657,7 +1548,10 @@ function divideWork(problem, width) {
     const hasNextDigit = index < digits.length - 1;
     const nextCurrent = hasNextDigit ? remainder * 10 + digits[index + 1] : remainder;
     const remainderText = alignedText(remainder, width, index);
-    const combinedRemainderText = hasNextDigit ? alignedText(nextCurrent, width, index + 1) : remainderText;
+    // Preserve the zero produced by subtracting before bringing the next digit down.
+    const combinedRemainderText = hasNextDigit
+      ? remainderText.slice(0, index + 1) + digits[index + 1] + remainderText.slice(index + 2)
+      : remainderText;
     const remainderMetas = {};
     remainderText
       .split("")
@@ -1666,6 +1560,9 @@ function divideWork(problem, width) {
       .reverse()
       .forEach(({ cellIndex }) => {
         remainderMetas[cellIndex] = {
+          task: "ひく",
+          prompt: `${current} − ${product} はいくつ？`,
+          tip: (remainder >= 10 ? (cellIndex === index ? "右のマスから書こう。" : "次は左のマスだよ。") : "ひいたあとは、わる数より小さくなるよ。") + " ぴったりなら 0 を書こう。",
           step: `${current} - ${product} = ${remainder}。ひき算なので右の位から書きます。`,
           carry: hasNextDigit
             ? `引いた答えを書けたら、同じ行の右に${digits[index + 1]}をおろします。`
@@ -1681,7 +1578,10 @@ function divideWork(problem, width) {
         if (char !== " " && !remainderMetas[cellIndex]) {
           remainderMetas[cellIndex] = {
             label: "わり算のおろす数",
-            step: `${remainder}の右に、次の数字${digits[index + 1]}をおろして${nextCurrent}にします。`,
+            task: "おろす",
+            prompt: `わられる数の${placeNameFromRight(width-index-2)}の数字を下におろそう。`,
+            tip: remainder === 0 ? "さっきの 0 の右に、上の数字をそのまま書こう。" : `ひいた答え ${remainder} の右に、そのまま書こう。`,
+            step: `次の数字 ${digits[index + 1]} をおろすと ${nextCurrent} になるよ。`,
             carry: `次は ${nextCurrent}の中に${problem.divisor}が何回入るか考えます。`,
             seq,
           };
@@ -1717,7 +1617,7 @@ function guidePanelHtml() {
         <span>考え方のヒント</span>
         <strong id="carryText">右の位から順番に進めます。</strong>
       </div>
-      <div id="multiplyAssistMemo" class="division-multiply-assist" hidden></div>
+      <p id="pairNote" hidden>青いマスを先にえらんでもいいよ。</p>
       <div class="step-meter"><span id="stepMeter"></span></div>
     </aside>
   `;
@@ -1729,33 +1629,38 @@ function collectSteps() {
   );
 }
 
+function pairedInput(steps, index) {
+  const pair = steps[index]?.dataset.pair;
+  return pair && pair === steps[index + 1]?.dataset.pair ? steps[index + 1] : null;
+}
+
 function activateCurrentStep() {
   const inputs = state.steps;
+  const partner = pairedInput(inputs, state.stepIndex);
   clearAssistHighlights();
   inputs.forEach((input, index) => {
     const isDone = index < state.stepIndex;
     const isCurrent = index === state.stepIndex;
-    input.disabled = !isCurrent && !isDone;
+    input.disabled = !isCurrent && input !== partner;
+    input.classList.toggle("prior-zero", isDone && input.dataset.answer === "0" && inputs[index+1]?.dataset.task === "おろす" && state.stepIndex > index+1);
     input.tabIndex = isDone ? -1 : 0;
+    input.classList.toggle("paired", input === partner);
     input.classList.toggle("active", isCurrent);
-    input.classList.toggle("locked", !isCurrent && !isDone);
+    input.classList.toggle("locked", !isCurrent && !isDone && input !== partner);
   });
 
   const current = inputs[state.stepIndex];
   const title = document.querySelector("#stepTitle");
   const text = document.querySelector("#stepText");
   const carry = document.querySelector("#carryText");
-  const multiplyMemo = document.querySelector("#multiplyAssistMemo");
+  const pairNote = document.querySelector("#pairNote");
+  if (pairNote) pairNote.hidden = true;
   const meter = document.querySelector("#stepMeter");
 
   if (!current) {
     if (title) title.textContent = "完成です";
     if (text) text.textContent = "最後まで順番にできました。";
     if (carry) carry.textContent = "よく見直してから次の問題へ進みます。";
-    if (multiplyMemo) {
-      multiplyMemo.hidden = true;
-      multiplyMemo.innerHTML = "";
-    }
     if (meter) meter.style.width = "100%";
     completeProblem();
     return;
@@ -1763,14 +1668,10 @@ function activateCurrentStep() {
 
   current.focus();
   const guide = guideForInput(current);
-  if (title) title.textContent = `ステップ ${state.stepIndex + 1} / ${inputs.length}`;
+  if (title) title.textContent = `${guide.task || "ステップ"}　${state.stepIndex + 1} / ${inputs.length}`;
   if (text) text.textContent = guide.text;
   if (carry) carry.textContent = guide.carry;
-  if (multiplyMemo) {
-    const memo = current.dataset.multiplyMemo || "";
-    multiplyMemo.hidden = !memo;
-    multiplyMemo.innerHTML = memo;
-  }
+  if (pairNote) pairNote.hidden = !partner;
   if (meter) meter.style.width = `${(state.stepIndex / inputs.length) * 100}%`;
 }
 
@@ -1783,7 +1684,7 @@ function enterDigit(digit) {
 }
 
 function enterDigits(rawDigits) {
-  const digits = String(rawDigits).replace(/\D/g, "");
+  const digits = String(rawDigits).normalize("NFKC").replace(/\D/g, "");
   for (const digit of digits) {
     const beforeStep = state.stepIndex;
     enterDigit(digit);
@@ -1822,19 +1723,19 @@ function highlightRelatedNumbers(input) {
     board.querySelector(".quotient-row")?.classList.add("assist-source");
   }
   if (input.closest(".division-remainder-row, .division-final-row")) {
-    input.closest(".division-work-row")?.previousElementSibling?.classList.add("assist-source");
+    input.closest(".division-work-row")?.previousElementSibling?.previousElementSibling?.classList.add("assist-source");
   }
 }
 
 function mistakeFeedbackFor(input, stepMistakes) {
   const guide = guideForInput(input);
   if (stepMistakes === 1) {
-    return "ここだけもう一度。クリアは続けられます。同じマスでもう一回考えよう。";
+    return guide.text + " もう一度考えてみよう。";
   }
   if (stepMistakes === 2) {
     return `${guide.text} 光っている行の数字を見て、同じ位を指で追ってみよう。`;
   }
-  return "ヒントを見ても大丈夫。答えは出さずに、考える場所だけ確認しよう。";
+  return "ヒントをおしてみよう。2回目に、このマスの答えが出るよ。";
 }
 function applyMistakeAssist(input) {
   const stepMistakes = Number(input.dataset.mistakes || 0) + 1;
@@ -1894,8 +1795,16 @@ function wireInputFlow() {
   state.steps = [...els.problemArea.querySelectorAll(".digit-input")];
   state.steps.forEach((input) => {
     input.addEventListener("focus", () => {
-      if (!input.classList.contains("active")) {
-        state.steps[state.stepIndex]?.focus();
+      const i = state.stepIndex;
+      if (input === pairedInput(state.steps, i)) {
+        const other = state.steps[i];
+        other.value = "";
+        other.classList.remove("wrong");
+        state.steps[i] = input;
+        state.steps[i+1] = other;
+        activateCurrentStep();
+      } else if (!input.classList.contains("active")) {
+        state.steps[i]?.focus();
       }
     });
     input.addEventListener("beforeinput", (event) => {
@@ -1906,7 +1815,7 @@ function wireInputFlow() {
     });
     input.addEventListener("input", () => {
       if (!input.classList.contains("active")) {
-        const digits = input.value.replace(/\D/g, "");
+        const digits = input.value.normalize("NFKC").replace(/\D/g, "");
         const extraDigits = input.classList.contains("correct") && digits.startsWith(input.dataset.answer)
           ? digits.slice(String(input.dataset.answer).length)
           : digits;
@@ -1927,8 +1836,9 @@ function wireInputFlow() {
 }
 
 function checkCurrentStep() {
-  const input = state.steps[state.stepIndex];
-  if (!input) return;
+  const index = state.stepIndex;
+  let input = state.steps[index];
+  if (!input || state.completed || state.answerShown) return;
 
   if (!input.value) {
     els.feedback.textContent = "オレンジのマスに数字を入れてみよう。";
@@ -1943,14 +1853,25 @@ function checkCurrentStep() {
   }
   window.learningUsage?.start(state.problem?.kind || 'multiply');
 
+  const partner = pairedInput(state.steps, index);
+  if (partner && input.value !== input.dataset.answer && input.value === partner.dataset.answer) {
+    partner.value = input.value;
+    input.value = "";
+    input.classList.remove("wrong");
+    state.steps[index] = partner;
+    state.steps[index + 1] = input;
+    input = partner;
+  }
+
   if (input.value === input.dataset.answer) {
+    input.classList.remove("wrong");
     input.classList.add("correct");
     input.classList.remove("wrong", "active");
     input.disabled = true;
     els.feedback.textContent = input.closest(".fill-equation")
       ? "見つけました。コインへ一歩近づきました。"
       : input.classList.contains("carry-input")
-        ? "繰り上がりを書けました。次の計算に足します。"
+        ? "メモできたね。左の位をかけてから足そう。"
         : "いいです。次のオレンジのマスへ進みます。";
     els.feedback.className = "feedback good";
     state.stepIndex += 1;
@@ -2150,10 +2071,10 @@ function showHint() {
     const preceding = Array.from({length:p.missing - 1}, (_, i) => (i+1) * p.shown);
     clue = preceding.length ? preceding.join("、") + "。次に" + p.shown + "を足すと" + p.product + "。何番目かな？"
       : p.shown + "を1つだけ集めると、もう" + p.product + "だね。";
-  } else if (taps === 1 && current.closest(".quotient-row")) {
-    clue = (current.dataset.step || "").split("。")[0] + "？ かけた答えが、この数をこえないようにしよう。";
-  } else if (taps === 1 && current.dataset.step?.includes(" = ")) {
-    clue = current.dataset.step.split(" = ")[0] + " はいくつ？ " + (current.classList.contains("carry-input") ? "十の位を小さなマスに書こう。" : "今の位の数字に注目しよう。");
+  } else if (taps === 1 && current.dataset.task) {
+    const guide = guideForInput(current);
+    clue = current.dataset.part || guide.carry;
+    if (pairedInput(state.steps, state.stepIndex)) clue += " 青いマスが先でもいいよ。";
   }
   if (taps > 1) clue = current.dataset.step || clue;
   setText("#carryText",clue);
@@ -2171,21 +2092,18 @@ function showAnswer() {
     input.value = input.dataset.answer;
     input.disabled = true;
     input.classList.add("correct");
-    input.classList.remove("wrong", "active", "locked");
+    input.classList.remove("wrong", "active", "locked", "paired");
   });
   state.stepIndex = state.steps.length;
   const title = document.querySelector("#stepTitle");
   const text = document.querySelector("#stepText");
   const carry = document.querySelector("#carryText");
   const meter = document.querySelector("#stepMeter");
-  const multiplyMemo = document.querySelector("#multiplyAssistMemo");
+  const pairNote = document.querySelector("#pairNote");
+  if (pairNote) pairNote.hidden = true;
   if (title) title.textContent = "答えを表示しました";
   if (text) text.textContent = "次の問題では、オレンジの順番どおりに自分で入れてみよう。";
   if (carry) carry.textContent = "答えを見るのも大事な練習です。";
-  if (multiplyMemo) {
-    multiplyMemo.hidden = true;
-    multiplyMemo.innerHTML = "";
-  }
   if (meter) meter.style.width = "100%";
   els.feedback.textContent = "答えを見ました。次は同じ順番でやってみよう。";
   els.feedback.className = "feedback";

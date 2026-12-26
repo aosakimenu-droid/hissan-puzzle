@@ -233,6 +233,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline: 3px solid 
 .challenge-view .division-top { grid-template-columns:var(--division-label-width) auto; column-gap:var(--division-label-gap); }
 .challenge-view .division-top > span { justify-self:end; }
 .challenge-view .digit-input.active { caret-color:transparent; }
+.challenge-view .digit-input.paired { border-color:#2780aa; background:#e6f7ff; cursor:pointer; }
+.challenge-view #pairNote { margin:0; color:#145b82; font-size:.87rem; font-weight:700; }
+.challenge-view .digit-input.prior-zero.correct { color:#617785; border-color:transparent; background:none; font-size:.77em; }
 .challenge-view .problem-card { overflow:visible; }
 .challenge-view .step-guide { border-radius:16px; }
 .challenge-view .step-guide h3 { margin:0; }

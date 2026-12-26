@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://hissan-puzzle.pages.dev/sitemap.xml
-Sitemap: https://hissan-puzzle.pages.dev/sitemap.txt
+Sitemap: https://hissan-puzzle.pages.dev/sitemap-index.xml

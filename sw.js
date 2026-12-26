@@ -1,7 +1,7 @@
 // Install only the core game. Optional artwork, print tools and guides are cached as used.
-const CACHE_NAME = "hissan-puzzle-v137";
+const CACHE_NAME = "hissan-puzzle-v138";
 const CORE = [
-  "./", "./styles.css?v=113", "./lobby.css?v=1", "./learning-usage.js?v=1", "./script.js?v=113",
+  "./", "./styles.css?v=113", "./lobby.css?v=2", "./learning-usage.js?v=1", "./script.js?v=114",
   "./assets/round-hp-v1.woff2", "./assets/icon-192.png", "./assets/backgrounds/quest-v1-16x9/background001.webp",
   "./assets/rewards/characters/char005.webp", "./assets/rewards/characters/char023.webp",
   "./assets/rewards/characters/char050.webp", "./assets/rewards/characters/char001.webp"
