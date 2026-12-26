@@ -3,47 +3,62 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>九九は言えるのに割り算で止まる理由 | 小学生の算数練習</title>
-    <meta name="description" content="九九は覚えているのに割り算や穴埋めで止まる理由を、保護者向けにわかりやすく説明します。九九を使う練習へつなげる家庭学習のコツです。" />
+    <title>九九は言えるのに割り算が苦手な子へ｜42÷6のカード遊び | ひっさんパズル</title>
+    <meta name="description" content="42÷6を、6×□＝42に書きかえてみましょう。答えを急がず、同じ数字がどこに動いたかを親子で確かめる練習です。" />
     <link rel="canonical" href="https://hissan-puzzle.pages.dev/seo-parent-kuku-division" />
-    <link rel="stylesheet" href="parent-pages.css?v=6" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"九九は言えるのに割り算で止まる理由","inLanguage":"ja","about":"九九と割り算","isAccessibleForFree":true,"url":"https://hissan-puzzle.pages.dev/seo-parent-kuku-division"}</script>
+    <link rel="stylesheet" href="parent-pages.css?v=7" />
+    <link rel="icon" href="./assets/icon-192.png" />
+    <script src="./guide-quiz.js?v=1" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"九九は言えるのに、割り算で止まる時","inLanguage":"ja","about":"九九と割り算","isAccessibleForFree":true,"url":"https://hissan-puzzle.pages.dev/seo-parent-kuku-division","dateModified":"2026-12-26"}</script>
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:site_name" content="ひっさんパズル" />
     <meta property="og:url" content="https://hissan-puzzle.pages.dev/seo-parent-kuku-division" />
-    <meta property="og:title" content="九九は言えるのに割り算で止まる理由 | 小学生の算数練習" />
-    <meta property="og:description" content="九九は覚えているのに割り算や穴埋めで止まる理由を、保護者向けにわかりやすく説明します。九九を使う練習へつなげる家庭学習のコツです。" />
+    <meta property="og:title" content="九九は言えるのに割り算が苦手な子へ｜42÷6のカード遊び | ひっさんパズル" />
+    <meta property="og:description" content="42÷6を、6×□＝42に書きかえてみましょう。答えを急がず、同じ数字がどこに動いたかを親子で確かめる練習です。" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://hissan-puzzle.pages.dev/"},{"@type":"ListItem","position":2,"name":"筆算の学び方","item":"https://hissan-puzzle.pages.dev/parent-guide"},{"@type":"ListItem","position":3,"name":"九九で止まる時","item":"https://hissan-puzzle.pages.dev/seo-parent-kuku-division"}]}</script>
+    <meta property="og:image" content="https://hissan-puzzle.pages.dev/assets/home-preview-v2.jpg" />
+    <meta property="og:image:alt" content="ひっさんパズルのホーム画面と3匹のネコ" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <main class="page">
+    <main class="page guide-page">
       <nav class="nav"><a class="brand" href="./">ひっさんパズル</a><a class="home-link" href="./parent-guide">保護者向けガイド</a></nav>
       <nav class="breadcrumbs" aria-label="パンくず"><a href="./">ホーム</a><span aria-hidden="true">›</span><a href="./parent-guide">筆算の学び方</a><span aria-hidden="true">›</span><span>九九で止まる時</span></nav>
-      <header class="hero">
-        <p class="eyebrow">九九と割り算</p>
-        <h1>九九を言えることと、使えることは少し違います。</h1>
-        <p class="lead">九九をすらすら言える子でも、割り算や「4×？=32」のような問題になると止まることがあります。</p>
-        <p class="lead">これは珍しいことではありません。覚えた九九を、別の形で取り出す練習がまだ足りないだけかもしれません。</p>
-        <a class="cta" href="./">九九あなうめを試す</a>
+      <header class="hero guide-hero">
+        <div class="guide-intro">
+          <p class="eyebrow">九九と割り算 <span>無料・登録不要</span></p>
+          <h1>九九は言えるのに、割り算で止まる時</h1>
+          <p class="lead">42÷6を、6×□＝42に書きかえてみましょう。答えを急がず、同じ数字がどこに動いたかを親子で確かめる練習です。</p>
+          <div class="practice-starts"><a class="cta" href="./?practice=kuku">九九の穴埋めゲームで遊ぶ</a></div>
+          <a class="sheet-link" href="./print-practice?practice=kuku&amp;level=2">九九・6〜9の段のプリント6問・答え付き</a>
+        </div>
+        <div class="quiz-card" data-quiz="7">
+          <div class="quiz-top"><img src="./assets/characters/character-cheer.webp" width="68" height="68" alt="" /><strong>ここで1問！</strong></div>
+          <div id="quick-question"><span class="quiz-equation">42 ÷ 6</span>6に何をかけると42になる？</div>
+          <div class="quiz-choices" role="group" aria-labelledby="quick-question" hidden><button type="button" aria-pressed="false" data-hint="6×6＝36。あと6で42だよ。">6</button><button type="button" aria-pressed="false">7</button><button type="button" aria-pressed="false" data-hint="6×8＝48。6を1回分へらすと？">8</button></div>
+          <p class="quiz-feedback" role="status" aria-atomic="true"></p>
+          <details><summary>答えと考え方</summary><p>6×7＝42だから、42÷6＝7。かけ算で確かめられたね。</p></details>
+        </div>
       </header>
       <section>
-        <h2>止まりやすい理由</h2>
-        <div class="grid">
-          <div class="card"><strong>順番に言う九九と形が違う</strong><p>2の段、3の段のように唱えられても、42になる九九を探すのは別の力です。</p></div>
-          <div class="card"><strong>割り算では逆向きに考える</strong><p>42÷6 のように、答えから九九を探す場面では少し戸惑いやすくなります。</p></div>
+        <h2>42÷6を、3枚のカードで確かめる</h2>
+        <p>紙に「6」「7」「42」を1枚ずつ書き、6×7＝42の順に並べます。お子さんに1枚ずつ裏返してもらいましょう。</p>
+        <div class="grid three">
+          <div class="card"><strong>6×7＝□</strong><p>まずは知っている九九から。6の段をたどって42を出します。</p></div>
+          <div class="card"><strong>6×□＝42</strong><p>7を隠します。6個ずつ集めて42個になるのは7組。42÷6＝7と同じです。</p></div>
+          <div class="card"><strong>□×7＝42</strong><p>今度は6を隠します。7組で42個なら1組は6個。42÷7＝6です。</p></div>
         </div>
       </section>
       <section>
-        <h2>おすすめの練習</h2>
-        <p>4×？=32、？×8=32 のような穴埋め問題は、九九を「思い出す」だけでなく「使う」練習になります。</p>
-        <p>割り算の前にこの練習をはさむと、答えの見当をつけるときの負担が軽くなります。</p>
-        <p class="note">ひっさんパズルの九九あなうめは、1問ずつ答えを入力しながら、ゲーム感覚で九九を使う練習ができます。</p>
+        <h2>ちょうど割り切れない時は？</h2>
+        <p>43÷6なら「43ぴったりになる九九がない」と迷うことも。6×7＝42と6×8＝48を並べ、43を超えない方を探します。7組作れて、43−42＝1。答えは7あまり1です。</p>
+        <a class="exercise-link" href="./seo-kuku-fill#questions">別の段でも試す・九九の穴埋め10問</a>
       </section>
       <section>
         <h2>次に読む</h2>
         <div class="related">
-          <a class="link-card" href="./seo-kuku-fill"><strong>九九あなうめ</strong><span>隠れた数を見つける練習です。</span></a>
+          <a class="link-card" href="./kuku-table"><strong>九九表で6の段を確認</strong><span>答えを隠したり、練習したい段を選んで3問解いたりできます。</span></a>
           <a class="link-card" href="./seo-parent-division-help"><strong>割り算で止まるとき</strong><span>手順を小さく分けて見ます。</span></a>
           <a class="link-card" href="./seo-parent-math-home-study"><strong>家庭学習の続け方</strong><span>短く続ける設計を考えます。</span></a>
         </div>

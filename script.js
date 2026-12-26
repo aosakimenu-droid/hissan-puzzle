@@ -7,8 +7,33 @@
   };
 }
 
+// An unreadable store must never be overwritten with the in-memory defaults.
+let progressStorageFailed = false;
+
+function warnAboutStorage() {
+  progressStorageFailed = true;
+  const notice = document.querySelector("#storageNotice");
+  if (notice) {
+    notice.textContent = "この端末に記録を保存できません。今の画面で練習は続けられますが、閉じると今回の記録は残りません。";
+    notice.hidden = false;
+  }
+}
+
+function readProgress(key) {
+  if (progressStorageFailed) return null;
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    warnAboutStorage();
+    return null;
+  }
+}
+
+const startingDay = todayKey();
 const state = {
   trialMode: false,
+  kukuTable: 0,
+  kukuDeck: [],
   sessionRemaining: 0,
   sessionCoins: 0,
   mode: "auto",
@@ -22,26 +47,33 @@ const state = {
   hintLevel: 0,
   problemMistakes: 0,
   answerShown: false,
-  streak: Number(localStorage.getItem("hp_streak") || 0),
-  stars: Number(localStorage.getItem("hp_stars") || 0),
-  coins: Number(localStorage.getItem("hp_coins") || 0),
-  solvedToday: Number(localStorage.getItem(todayKey()) || 0),
+  streak: Number(readProgress("hp_streak") || 0),
+  stars: Number(readProgress("hp_stars") || 0),
+  coins: Number(readProgress("hp_coins") || 0),
+  solvedDay: startingDay,
+  solvedToday: Number(readProgress(startingDay) || 0),
   settings: loadJson("hp_settings", { dailyGoal: 3, focus: "all", sound: false }),
   history: loadJson("hp_history", []),
   weak: loadJson("hp_weak", {}),
+  reviewProblems: loadJson("hp_review_problems", {}),
   rewards: loadJson("hp_rewards", []),
   stickers: loadJson("hp_stickers", {}),
   gachaCollection: loadJson("hp_gacha_collection", {}),
-  gachaFragments: Number(localStorage.getItem("hp_gacha_fragments") || 0),
-  selectedCompanion: localStorage.getItem("hp_selected_companion") || "main",
-  rewardFilter: localStorage.getItem("hp_reward_filter") || "all",
-  treasureProgress: Number(localStorage.getItem("hp_treasure_progress") || 0),
+  gachaFragments: Number(readProgress("hp_gacha_fragments") || 0),
+  selectedCompanion: readProgress("hp_selected_companion") || "main",
+  rewardFilter: readProgress("hp_reward_filter") || "all",
+  treasureProgress: Number(readProgress("hp_treasure_progress") || 0),
   autoProgress: loadJson("hp_auto_progress", { stage: 0, clears: 0, noMiss: 0, misses: 0 }),
   backgroundQuest: normalizeBackgroundQuest(loadJson("hp_background_quest", null)),
   lastGachaPrize: null,
   gachaRolling: false,
   lastPraise: "",
 };
+
+// Earlier builds counted completed 九九 problems under a key the album never displayed.
+if (state.stickers.fill > 0 && state.stickers.spark == null) {
+  state.stickers.spark = Number(state.stickers.fill);
+}
 
 const viewHistory = [];
 
@@ -141,10 +173,10 @@ function applyJapaneseLabels() {
 }
 
 const CHARACTER_IMAGES = {
-  main: "assets/characters/character-main.png",
-  happy: "assets/characters/character-happy.png",
-  thinking: "assets/characters/character-thinking.png",
-  cheer: "assets/characters/character-cheer.png",
+  main: "assets/characters/character-main.webp",
+  happy: "assets/characters/character-happy.webp",
+  thinking: "assets/characters/character-thinking.webp",
+  cheer: "assets/characters/character-cheer.webp",
 };
 
 const GACHA_COST = 100;
@@ -204,11 +236,11 @@ const BACKGROUND_FRAMES = [
 const BACKGROUND_REWARDS = BACKGROUND_NAMES.map((name, index) => ({
   id: index + 1,
   name,
-  image: `assets/backgrounds/quest-v1-16x9/background${String(index + 1).padStart(3, "0")}.png`,
+  image: `assets/backgrounds/quest-v1-16x9/background${String(index + 1).padStart(3, "0")}.webp`,
 }));
 
 const els = {
-  heroPanel: document.querySelector(".hero-panel"),
+  heroPanel: document.querySelector(".forest"),
   modeButtons: document.querySelectorAll(".mode-button"),
   courseButtons: document.querySelectorAll(".course-card"),
   courseControls: document.querySelector(".course-controls"),
@@ -325,12 +357,12 @@ function setCharacterMood(mood = "main", duration = 0) {
 window.setCharacterMood = setCharacterMood;
 
 const WORLDS = [
-  { name: "ひみつの森", text: "まずは筆算の順番に慣れよう。", target: 0, icon: "森", image: "assets/stages/stage-forest.png" },
-  { name: "すうじの川", text: "くり上がりを小さいマスに残しながら進もう。", target: 5, icon: "川", image: "assets/stages/stage-river.png" },
-  { name: "くり上がり山", text: "少し長い計算も、1マスずつなら大丈夫。", target: 10, icon: "山", image: "assets/stages/stage-mountain.png" },
-  { name: "わり算どうくつ", text: "商、かける、ひく、おろすを順番に攻略しよう。", target: 15, icon: "洞", image: "assets/stages/stage-cave.png" },
-  { name: "100の位キャッスル", text: "3けたのかけ算に挑戦しよう。", target: 25, icon: "城", image: "assets/stages/stage-castle.png" },
-  { name: "わり算マスター城", text: "大きな数のわり算を攻略しよう。", target: 40, icon: "星", image: "assets/stages/stage-starland.png" },
+  { name: "ひみつの森", text: "まずは筆算の順番に慣れよう。", target: 0, icon: "森", image: "assets/stages/stage-forest.webp" },
+  { name: "すうじの川", text: "くり上がりを小さいマスに残しながら進もう。", target: 5, icon: "川", image: "assets/stages/stage-river.webp" },
+  { name: "くり上がり山", text: "少し長い計算も、1マスずつなら大丈夫。", target: 10, icon: "山", image: "assets/stages/stage-mountain.webp" },
+  { name: "わり算どうくつ", text: "商、かける、ひく、おろすを順番に攻略しよう。", target: 15, icon: "洞", image: "assets/stages/stage-cave.webp" },
+  { name: "100の位キャッスル", text: "3けたのかけ算に挑戦しよう。", target: 25, icon: "城", image: "assets/stages/stage-castle.webp" },
+  { name: "わり算マスター城", text: "大きな数のわり算を攻略しよう。", target: 40, icon: "星", image: "assets/stages/stage-starland.webp" },
 ];
 const REWARDS = [
   { at: 3, name: "森のバッジ", note: "3問クリア", icon: "森" },
@@ -343,33 +375,33 @@ const STICKERS = [
   ["clear", "まるシール", "1問クリア", "○"],
   ["multiply", "かけ算シール", "かけ算クリア", "×"],
   ["divide", "わり算シール", "わり算クリア", "÷"],
-  ["noHint", "ノーヒントシール", "ノーヒント", "光"],
-  ["combo", "3れんぞくシール", "3れんぞく", "3"],
-  ["challenge", "チャレンジシール", "大きい数", "!"],
-  ["streak5", "5れんぞくシール", "5れんぞく", "5"],
-  ["streak10", "10れんぞくシール", "10れんぞく", "10"],
-  ["carry", "くり上がりシール", "くり上がり", "↑"],
-  ["borrow", "くり下がりシール", "くり下がり", "↓"],
-  ["spark", "ひらめきシール", "ひらめき", "灯"],
-  ["focus", "しゅうちゅうシール", "集中", "筆"],
-  ["effort", "がんばりシール", "がんばり", "旗"],
-  ["treasure", "たからばこシール", "宝箱", "宝"],
-  ["coin", "コインシール", "コイン", "コ"],
-  ["gacha", "ガチャシール", "ガチャ", "玉"],
-  ["morning", "あさべんシール", "朝の練習", "朝"],
-  ["night", "よるべんシール", "夜の練習", "夜"],
-  ["review", "ふくしゅうシール", "復習", "復"],
-  ["master", "マスターシール", "マスター", "冠"],
-  ["forest", "もりシール", "森ステージ", "森"],
-  ["river", "かわシール", "川ステージ", "川"],
-  ["cave", "どうくつシール", "どうくつ", "晶"],
-  ["starland", "スターランドシール", "スターランド", "星"],
+  ["noHint", "ノーヒントシール", "ヒントなしでクリア", "光"],
+  ["combo", "3れんぞくシール", "ノーミス3問ごと", "3"],
+  ["challenge", "チャレンジシール", "大きな数の筆算", "!"],
+  ["streak5", "5れんぞくシール", "ノーミス5問ごと", "5"],
+  ["streak10", "10れんぞくシール", "ノーミス10問ごと", "10"],
+  ["carry", "くり上がりシール", "小さいマスを使う筆算", "↑"],
+  ["borrow", "くり下がりシール", "わり算でくり下がり", "↓"],
+  ["spark", "ひらめきシール", "九九あなうめ", "灯"],
+  ["focus", "しゅうちゅうシール", "3問ミッション達成", "筆"],
+  ["effort", "がんばりシール", "ヒントややり直しでクリア", "旗"],
+  ["treasure", "たからばこシール", "宝箱を開ける", "宝"],
+  ["coin", "コインシール", "ガチャ1回分をためる", "コ"],
+  ["gacha", "ガチャシール", "ガチャをまわす", "玉"],
+  ["morning", "あさべんシール", "朝の練習（5〜11時台）", "朝"],
+  ["night", "よるべんシール", "夕方の練習（17〜20時台）", "夜"],
+  ["review", "ふくしゅうシール", "復習の問題をクリア", "復"],
+  ["master", "マスターシール", "合計50問ごと", "冠"],
+  ["forest", "もりシール", "くり上がりの森", "森"],
+  ["river", "かわシール", "わり算スタート", "川"],
+  ["cave", "どうくつシール", "あまりの池", "晶"],
+  ["starland", "スターランドシール", "わり算マスター城", "星"],
 ].map(([key, name, note, icon], index) => ({
   key,
   name,
   note,
   icon,
-  image: `assets/rewards/stickers/sticker${String(index + 1).padStart(3, "0")}.png`,
+  image: `assets/rewards/stickers/sticker${String(index + 1).padStart(3, "0")}.webp`,
 }));
 const TITLE_BADGES = [
   ["firstStep", "はじめの一歩", "1問クリア", "足", ({ solvedTotal }) => solvedTotal >= 1],
@@ -390,7 +422,7 @@ const TITLE_BADGES = [
   note,
   icon,
   unlocked,
-  image: `assets/rewards/titles/title${String(index + 1).padStart(3, "0")}.png`,
+  image: `assets/rewards/titles/title${String(index + 1).padStart(3, "0")}.webp`,
 }));
 const GACHA_PRIZES = [
   ["main", "おすましニャン", "N", "顔"],
@@ -449,7 +481,7 @@ const GACHA_PRIZES = [
   kind: "キャラ",
   rarity,
   icon,
-  image: `assets/rewards/characters/char${String(index + 1).padStart(3, "0")}.png`,
+  image: `assets/rewards/characters/char${String(index + 1).padStart(3, "0")}.webp`,
   note: `${name}が仲間になりました。`,
 }));
 state.gachaCollection.main = Math.max(1, Number(state.gachaCollection.main || 0));
@@ -560,18 +592,37 @@ const AUTO_STAGES = [
 function showView(name, options = {}) {
   const currentView = document.querySelector(".view.active")?.dataset.view || "home";
   if (name === currentView) return;
-  if (currentView === "challenge") {
+  if (currentView === "challenge" && name !== "courseSelect") {
     window.clearTimeout(scheduleNextProblem.timer);
     state.trialMode = false;
     state.sessionRemaining = 0;
     state.sessionCoins = 0;
   }
-  if (options.push !== false && currentView) {
-    viewHistory.push(currentView);
+  if (name === "courseSelect") {
+    const back = currentView === "challenge" ? "問題にもどる" : currentView === "review" ? "ふくしゅうにもどる" : "ホームにもどる";
+    setText("#courseBack", back);
+  }
+  if (name === "home") {
+    viewHistory.length = 0;
+    updateProgress();
+    if (location.hash.startsWith("#problem=") || new URLSearchParams(location.search).has("practice")) {
+      const url = new URL(location.href);
+      for (const key of ["practice", "table", "example", "from"]) url.searchParams.delete(key);
+      url.hash = "";
+      history.replaceState(null, "", url);
+    }
+  }
+  if (options.push !== false && name === "courseSelect") {
+    viewHistory.splice(0, viewHistory.length, currentView);
   }
   document.querySelectorAll(".view").forEach((view) => {
     view.classList.toggle("active", view.dataset.view === name);
   });
+  if (name === "parent") { refreshPracticeDay(); renderParentDashboard(); }
+  if (name === "gacha") renderGachaUi();
+  if (name === "courseSelect") window.clearTimeout(scheduleNextProblem.timer);
+  if (name === "challenge" && currentView === "courseSelect" && state.completed && !document.querySelector(".challenge-view.session-finished")) renderProblem();
+  if (name === "rewards") updateCompanion();
   if (name === "challenge" && typeof state.steps[state.stepIndex]?.focus === "function") {
     state.steps[state.stepIndex].focus();
   }
@@ -593,15 +644,34 @@ function goBackView() {
 
 function loadJson(key, fallback) {
   try {
-    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    const value = JSON.parse(readProgress(key));
+    return value && typeof value === "object" && Array.isArray(value) === Array.isArray(fallback) ? value : fallback;
   } catch {
     return fallback;
   }
 }
 
 function todayKey() {
-  return `hp_solved_${new Date().toISOString().slice(0, 10)}`;
+  // Use the same Tokyo calendar day as the learning event counter.
+  return "hp_solved_" + new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
+
+function refreshPracticeDay() {
+  const key = todayKey();
+  if (key === state.solvedDay) return false;
+  state.solvedDay = key;
+  state.solvedToday = Number(readProgress(key) || 0);
+  return true;
+}
+
+function refreshDailyProgress() {
+  if (refreshPracticeDay()) updateProgress();
+}
+
+window.addEventListener("pageshow", refreshDailyProgress);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) refreshDailyProgress();
+});
 
 function randomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -695,8 +765,10 @@ function pickGachaRarity() {
 
 function pickGachaPrize() {
   const rarity = pickGachaRarity();
-  const pool = GACHA_PRIZES.filter((prize) => prize.rarity === rarity);
-  return sample(pool.length ? pool : GACHA_PRIZES);
+  // Keep the rarity draw unchanged. The first roll always finds a new friend.
+  const starterOnly = state.gachaCollection.main > 0 && ownedPrizeCount() === 1;
+  return sample(GACHA_PRIZES.filter((prize) =>
+    prize.rarity === rarity && (!starterOnly || prize.key !== "main")));
 }
 
 function prizeVisualHtml(prize, locked = false) {
@@ -735,6 +807,7 @@ function ownedPrizeCount() {
 
 function gachaProblemEstimate(coin = coinProgress()) {
   if (coin.ready > 0) return "いまガチャチャンス";
+  if (!state.stars) return "あと1問";
   return `あと約${Math.max(1, Math.ceil(coin.need / 25))}問`;
 }
 
@@ -785,6 +858,7 @@ function exchangePrize(key) {
 }
 
 function courseDisplayName() {
+  if (state.course === "multiplyFill" && state.kukuTable) return state.kukuTable + "の段";
   if (state.problem?.autoName) return state.problem.autoName;
   const activeCourse = document.querySelector(".course-card.active strong")?.textContent?.trim();
   if (activeCourse) return activeCourse;
@@ -830,7 +904,7 @@ function updateAutoStageProgress(cleanClear) {
     progress.noMiss = 0;
     progress.misses = 0;
     state.autoProgress = progress;
-    return AUTO_STAGES[progress.stage];
+    return AUTO_STAGES[autoStage()];
   }
 
   state.autoProgress = progress;
@@ -882,16 +956,16 @@ function makeDivisionByRange(divisorRange, quotientRange, remainderMode = "none"
   return { divisor, quotient, remainder };
 }
 
+function isDivisionWeakness(label) {
+  return ["商", "かける", "ひく", "おろす", "わり算"].some((part) => label.includes(part));
+}
+
 function autoStage() {
-  const savedStage = Number(state.autoProgress?.stage || 0);
+  const savedStage = currentAutoStageInfo().index;
   const focus = state.settings.focus;
-  const weak = topWeakness();
-  if (focus === "multiply") return Math.min(savedStage, 6);
-  if (focus === "divide") return Math.max(4, Math.min(savedStage, 8));
-  if (weak && ["商", "かける", "ひく", "おろす", "わり算"].some((label) => weak[0].includes(label))) {
-    return Math.max(4, Math.min(savedStage, 7));
-  }
-  return Math.max(0, Math.min(savedStage, AUTO_STAGES.length - 1));
+  if (focus === "multiply") return [0, 1, 2, 3, 3, 3, 6, 6, 8][savedStage];
+  if (focus === "divide") return [4, 4, 4, 4, 4, 5, 5, 7, 8][savedStage];
+  return savedStage;
 }
 
 function makeAutoProblem() {
@@ -931,10 +1005,9 @@ function makeAutoProblem() {
     problem = buildDivideProblem(base.divisor, base.quotient, base.remainder);
     autoName = "二けたボス";
   } else {
-    const base = sample([
-      () => makeByRange([120, 999], [120, 999]),
-      () => makeDivisionByRange([12, 89], [120, 999], "mixed"),
-    ])();
+    const divide = state.settings.focus === "divide" ||
+      (state.settings.focus !== "multiply" && sample([true, false]));
+    const base = divide ? makeDivisionByRange([12, 89], [120, 999], "mixed") : makeByRange([120, 999], [120, 999]);
     problem = base.top ? buildMultiplyProblem(base.top, base.bottom) : buildDivideProblem(base.divisor, base.quotient, base.remainder);
     autoName = "マスターチャレンジ";
   }
@@ -970,9 +1043,10 @@ function makeInputCell(name, digit, position, meta = {}, extraClass = "") {
 
   const attrs = [
     `class="digit-input ${extraClass}"`,
-    `inputmode="numeric"`,
+    `inputmode="none" autocomplete="off"`,
     `aria-label="${escapeHtml(`${name} ${position + 1}けた目`)}"`,
     `data-answer="${digit}"`,
+    `data-label="${escapeHtml(meta.label || "")}"`,
     `data-step="${escapeHtml(meta.step || "")}"`,
     `data-carry="${escapeHtml(meta.carry || "")}"`,
     `data-multiply-memo="${escapeHtml(meta.multiplyMemo || "")}"`,
@@ -1242,8 +1316,14 @@ function makeMultiplyProblem() {
 }
 
 function makeMultiplyFillProblem() {
-  const left = randomInt(2, 9);
-  const right = randomInt(2, 9);
+  if (state.kukuTable) {
+    // Draw without replacement so a short round always has three different questions.
+    if (!state.kukuDeck.length) state.kukuDeck = [1,2,3,4,5,6,7,8,9];
+    const [right] = state.kukuDeck.splice(randomInt(0, state.kukuDeck.length - 1), 1);
+    return buildMultiplyFillProblem(state.kukuTable, right, "right");
+  }
+  const left = randomInt(1, 9);
+  const right = randomInt(1, 9);
   return buildMultiplyFillProblem(left, right);
 }
 
@@ -1315,12 +1395,9 @@ function renderProblem() {
   collectSteps();
   activateCurrentStep();
   updateCompanion();
+  updatePlayRewardPanel();
   updateStageStatusPanel();
-  if (state.problem.kind === "multiplyFill") {
-    window.setTimeout(() => {
-      els.problemArea?.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
-    }, 120);
-  }
+
 }
 
 function multiplyMetas(problem) {
@@ -1439,7 +1516,7 @@ function renderMultiply(problem) {
 
 function renderMultiplyFill(problem) {
   els.problemType.textContent = "九九あなうめ";
-  els.problemTitle.textContent = "かくれた数を見つけよう";
+  els.problemTitle.textContent = state.kukuTable ? state.kukuTable + "の段のあなうめ" : "かくれた数を見つけよう";
   const meta = {
     0: {
       seq: 0,
@@ -1603,6 +1680,7 @@ function divideWork(problem, width) {
       combinedRemainderText.split("").forEach((char, cellIndex) => {
         if (char !== " " && !remainderMetas[cellIndex]) {
           remainderMetas[cellIndex] = {
+            label: "わり算のおろす数",
             step: `${remainder}の右に、次の数字${digits[index + 1]}をおろして${nextCurrent}にします。`,
             carry: `次は ${nextCurrent}の中に${problem.divisor}が何回入るか考えます。`,
             seq,
@@ -1786,12 +1864,30 @@ function applyMistakeAssist(input) {
   input.select();
 }
 
+function weaknessLabel(input) {
+  if (input.dataset.label) return input.dataset.label;
+  if (state.problem.kind === "multiplyFill") return "九九あなうめ";
+  if (state.problem.kind === "multiply") return input.classList.contains("carry-input") ? "かけ算のくり上がり" : "かけ算";
+  if (input.closest(".quotient-row")) return "わり算の商";
+  if (input.closest(".division-final-row")) return "わり算のあまり";
+  const step = input.closest(".division-work-row")?.dataset.label;
+  if (step === "かける") return "わり算のかけ戻し";
+  if (step === "ひく") return "わり算のひき算";
+  if (step === "くり上がり") return "わり算のくり上がり";
+  return "わり算";
+}
+
 function recordWeakness(input) {
-  const label =
-    input?.dataset?.label ||
-    input?.closest?.(".division-work-row")?.dataset?.label ||
-    (state.problem?.kind === "divide" ? "わり算" : state.problem?.kind === "multiplyFill" ? "九九あなうめ" : "かけ算");
+  const label = weaknessLabel(input);
   state.weak[label] = Number(state.weak[label] || 0) + 1;
+  // Keep only the latest missed exercise per skill on this device, never the child's input.
+  const p = state.problem;
+  state.reviewProblems[label] = p.kind === "multiplyFill"
+    ? { kind: p.kind, left: p.left, right: p.right, missingSide: p.missingSide }
+    : p.kind === "divide"
+      ? { kind: p.kind, dividend: p.dividend, divisor: p.divisor }
+      : { kind: p.kind, top: p.top, bottom: p.bottom };
+  saveProgress();
 }
 
 function wireInputFlow() {
@@ -1841,6 +1937,10 @@ function checkCurrentStep() {
     return;
   }
 
+  if (state.sessionRemaining && !state.missionStarted) {
+    state.missionStarted = true;
+    window.learningUsage?.missionStart();
+  }
   window.learningUsage?.start(state.problem?.kind || 'multiply');
 
   if (input.value === input.dataset.answer) {
@@ -1868,8 +1968,54 @@ function checkAnswers() {
 function scheduleNextProblem(delay = NEXT_PROBLEM_DELAY) {
   window.clearTimeout(scheduleNextProblem.timer);
   scheduleNextProblem.timer = window.setTimeout(() => {
-    renderProblem();
+    if (document.querySelector(".challenge-view.active")) renderProblem();
   }, delay);
+}
+
+function earnSticker(key) {
+  state.stickers[key] = Number(state.stickers[key] || 0) + 1;
+}
+
+// A subtraction needs borrowing if any low-order part of the product exceeds
+// the corresponding part of the current dividend (e.g. 101 − 96).
+function divisionUsesBorrowing(problem) {
+  let current = 0;
+  for (const digit of String(problem.dividend)) {
+    current = current * 10 + Number(digit);
+    const remainder = current % problem.divisor;
+    const product = current - remainder;
+    for (let unit = 10; unit <= current; unit *= 10) {
+      if (current % unit < product % unit) return true;
+    }
+    current = remainder;
+  }
+  return false;
+}
+
+function awardPracticeStickers(comboHit, treasureOpened, earnedCoins) {
+  const problem = state.problem;
+  earnSticker("clear");
+  earnSticker(problem.kind === "multiplyFill" ? "spark" : problem.kind);
+  if (!state.hintLevel && !problem.retried) earnSticker("noHint");
+  if (state.problemMistakes || state.hintLevel || problem.retried) earnSticker("effort");
+  if (state.reviewMode) earnSticker("review");
+  if (comboHit) earnSticker("combo");
+  if (state.streak && state.streak % 5 === 0) earnSticker("streak5");
+  if (state.streak && state.streak % 10 === 0) earnSticker("streak10");
+  if ((state.stars / 3) % 50 === 0) earnSticker("master");
+  if (isChallengeProblem(problem)) earnSticker("challenge");
+  if (state.steps.some(input => input.classList.contains("carry-input"))) earnSticker("carry");
+  if (problem.kind === "divide" && divisionUsesBorrowing(problem)) earnSticker("borrow");
+  if (!state.sessionRemaining && state.sessionCoins > 0) earnSticker("focus");
+  if (treasureOpened) earnSticker("treasure");
+  if (Math.floor(state.coins / GACHA_COST) > Math.floor((state.coins - earnedCoins) / GACHA_COST)) earnSticker("coin");
+  const hour = new Date(Date.now() + 9 * 60 * 60 * 1000).getUTCHours();
+  if (hour >= 5 && hour < 12) earnSticker("morning");
+  if (hour >= 17 && hour < 21) earnSticker("night");
+  const courseSticker = {
+    multiplyForest: "forest", divideRiver: "river", divideCave: "cave", divideSky: "starland",
+  }[state.course];
+  if (courseSticker) earnSticker(courseSticker);
 }
 
 function completeProblem() {
@@ -1879,7 +2025,10 @@ function completeProblem() {
 
   const cleanClear = state.problemMistakes === 0 && !state.answerShown;
   const comboHit = cleanClear && (state.streak + 1) % 3 === 0;
+  const firstClear = state.stars === 0;
   let earnedCoins = coinsForCompletedProblem(comboHit);
+  // The first independently completed exercise unlocks one free roll, even with hints.
+  if (firstClear) earnedCoins = Math.max(earnedCoins, GACHA_COST - state.coins);
   const treasure = updateTreasureProgress();
   if (treasure.opened) earnedCoins += treasure.bonus;
 
@@ -1890,6 +2039,7 @@ function completeProblem() {
   state.streak = cleanClear ? state.streak + 1 : 0;
   state.stars = Number(state.stars || 0) + 3;
   state.coins = Number(state.coins || 0) + earnedCoins;
+  refreshPracticeDay();
   state.solvedToday = Number(state.solvedToday || 0) + 1;
   if (state.sessionRemaining > 0) {
     state.sessionRemaining -= 1;
@@ -1897,17 +2047,14 @@ function completeProblem() {
   }
 
   const kind = state.problem.kind || "multiply";
-  if (kind === "multiplyFill") {
-    state.stickers.fill = Number(state.stickers.fill || 0) + 1;
-  } else if (kind === "divide") {
-    state.stickers.divide = Number(state.stickers.divide || 0) + 1;
-  } else {
-    state.stickers.multiply = Number(state.stickers.multiply || 0) + 1;
-  }
+  awardPracticeStickers(comboHit, treasure.opened, earnedCoins);
+  state.reviewMode = false;
 
   state.lastPraise = praiseForCompletedProblem(comboHit);
   state.history.unshift({
-    title: els.problemTitle?.textContent || courseDisplayName(),
+    title: kind === "multiplyFill"
+      ? (state.problem.missingSide === "left" ? "□ × " + state.problem.right : state.problem.left + " × □") + " ＝ " + state.problem.product
+      : els.problemTitle?.textContent || courseDisplayName(),
     kind,
     mistakes: state.problemMistakes,
     coins: earnedCoins,
@@ -1916,6 +2063,7 @@ function completeProblem() {
   state.history = state.history.slice(0, 30);
 
   saveProgress();
+  playSuccessTone();
   celebrate();
   setCharacterMood("happy", 2400);
   if (nextStage) showStageUpParty(nextStage, STAGE_UP_BONUS);
@@ -1937,7 +2085,7 @@ function completeProblem() {
     const wasTrial = state.trialMode;
     if (!wasTrial) window.learningUsage?.missionComplete();
     state.trialMode = false;
-    els.feedback.textContent = wasTrial ? `1問できたね！ ${earnedCoins}コインをゲット。` : `3問ミッション達成！ 合計${state.sessionCoins}コインをゲット。`;
+    els.feedback.textContent = wasTrial ? `1問できたね！ はじめてのごほうび、${earnedCoins}コイン！` : `3問ミッション達成！ 合計${state.sessionCoins}コインをゲット。`;
     state.sessionCoins = 0;
     document.querySelector('.challenge-view')?.classList.add('session-finished');
     setText('#sessionStatus', wasTrial ? 'おためしクリア！' : '3問クリア！');
@@ -1949,7 +2097,8 @@ function completeProblem() {
     next.className = 'primary-button';
     const gachaReady = state.coins >= GACHA_COST;
     next.textContent = gachaReady ? 'ガチャをまわしに行く' : 'つぎは3問あそぶ';
-    next.addEventListener('click', gachaReady ? () => showView('gacha') : startMission);
+    next.addEventListener('click', gachaReady ? () => showView('gacha')
+      : () => openCourse(state.course, {mission: true, table:state.kukuTable}));
     const home = document.createElement('button');
     home.type = 'button';
     home.className = 'ghost-button';
@@ -1957,6 +2106,16 @@ function completeProblem() {
     home.addEventListener('click', () => showView('home'));
     choices.append(next, home);
     els.feedback.append(choices);
+    if (gachaReady) {
+      const more = document.createElement("button");
+      more.className = "ghost-button";
+      more.textContent = wasTrial ? "つぎは3問あそぶ" : "もう3問あそぶ";
+      more.addEventListener("click", wasTrial ? startMission
+        : () => openCourse(state.course, {mission:true, table:state.kukuTable}));
+      choices.insertBefore(more, home);
+    }
+    next.focus({preventScroll:true});
+    els.feedback.scrollIntoView({block:"nearest"});
     return;
   }
   scheduleNextProblem(nextStage ? STAGE_UP_PROBLEM_DELAY : treasure.opened || backgroundReward ? REWARD_PROBLEM_DELAY : NEXT_PROBLEM_DELAY);
@@ -1983,13 +2142,22 @@ function showHint() {
   if (!current) return;
   setCharacterMood("thinking", 2600);
   state.hintLevel += 1;
-  if (state.hintLevel === 1) {
-    els.feedback.textContent = guideForInput(current).text;
-  } else if (state.hintLevel === 2) {
-    els.feedback.textContent = guideForInput(current).carry || "オレンジのマスを見て、順番に考えよう。";
-  } else {
-    els.feedback.textContent = "同じ位を指で追って、もう一度考えてみよう。確認したい時は答えを見るを使えます。";
+  const p = state.problem;
+  const taps = Number(current.dataset.hints || 0) + 1;
+  current.dataset.hints = String(taps);
+  let clue = guideForInput(current).carry;
+  if (p.kind === "multiplyFill") {
+    const preceding = Array.from({length:p.missing - 1}, (_, i) => (i+1) * p.shown);
+    clue = preceding.length ? preceding.join("、") + "。次に" + p.shown + "を足すと" + p.product + "。何番目かな？"
+      : p.shown + "を1つだけ集めると、もう" + p.product + "だね。";
+  } else if (taps === 1 && current.closest(".quotient-row")) {
+    clue = (current.dataset.step || "").split("。")[0] + "？ かけた答えが、この数をこえないようにしよう。";
+  } else if (taps === 1 && current.dataset.step?.includes(" = ")) {
+    clue = current.dataset.step.split(" = ")[0] + " はいくつ？ " + (current.classList.contains("carry-input") ? "十の位を小さなマスに書こう。" : "今の位の数字に注目しよう。");
   }
+  if (taps > 1) clue = current.dataset.step || clue;
+  setText("#carryText",clue);
+  els.feedback.textContent = clue;
   els.feedback.className = "feedback try";
   current.focus();
 }
@@ -2026,28 +2194,97 @@ function showAnswer() {
   retry.className = 'primary-button answer-retry';
   retry.textContent = '同じ問題をやってみる';
   retry.addEventListener('click', () => {
-    state.customProblem = state.problem;
+    state.customProblem = { ...state.problem, retried: true };
     renderProblem();
   });
   els.feedback.append(retry);
+  retry.focus({preventScroll:true});
+  els.feedback.scrollIntoView({block:"nearest"});
 }
-function saveProgress() {
-  localStorage.setItem("hp_streak", state.streak);
-  localStorage.setItem("hp_stars", state.stars);
-  localStorage.setItem("hp_coins", state.coins);
-  localStorage.setItem(todayKey(), state.solvedToday);
-  localStorage.setItem("hp_settings", JSON.stringify(state.settings));
-  localStorage.setItem("hp_history", JSON.stringify(state.history));
-  localStorage.setItem("hp_weak", JSON.stringify(state.weak));
-  localStorage.setItem("hp_rewards", JSON.stringify(state.rewards));
-  localStorage.setItem("hp_stickers", JSON.stringify(state.stickers));
-  localStorage.setItem("hp_gacha_collection", JSON.stringify(state.gachaCollection));
-  localStorage.setItem("hp_gacha_fragments", state.gachaFragments);
-  localStorage.setItem("hp_selected_companion", state.selectedCompanion);
-  localStorage.setItem("hp_reward_filter", state.rewardFilter);
-  localStorage.setItem("hp_treasure_progress", state.treasureProgress);
-  localStorage.setItem("hp_auto_progress", JSON.stringify(state.autoProgress));
-  localStorage.setItem("hp_background_quest", JSON.stringify(state.backgroundQuest));
+function saveProgress({ clearPastDays = false } = {}) {
+  refreshPracticeDay();
+  if (progressStorageFailed) return false;
+  const values = {
+    hp_streak: state.streak,
+    hp_stars: state.stars,
+    hp_coins: state.coins,
+    [state.solvedDay]: state.solvedToday,
+    hp_settings: state.settings,
+    hp_history: state.history,
+    hp_weak: state.weak,
+    hp_review_problems: state.reviewProblems,
+    hp_rewards: state.rewards,
+    hp_stickers: state.stickers,
+    hp_gacha_collection: state.gachaCollection,
+    hp_gacha_fragments: state.gachaFragments,
+    hp_selected_companion: state.selectedCompanion,
+    hp_reward_filter: state.rewardFilter,
+    hp_treasure_progress: state.treasureProgress,
+    hp_auto_progress: state.autoProgress,
+    hp_background_quest: state.backgroundQuest,
+  };
+
+  // Preserve existing key names for returning players. Roll back completed writes
+  // if one item fails, e.g. a larger history entry exceeds the browser quota.
+  const written = [];
+  try {
+    if (clearPastDays) {
+      for (const key of Object.keys(localStorage)) {
+        if (/^hp_solved_\d{4}-\d{2}-\d{2}$/.test(key) && key !== state.solvedDay) values[key] = null;
+      }
+    }
+    for (const [key, value] of Object.entries(values)) {
+      const previous = localStorage.getItem(key);
+      const next = typeof value === "object" ? JSON.stringify(value) : String(value);
+      if (value === null) localStorage.removeItem(key);
+      else if (previous !== next) localStorage.setItem(key, next);
+      else continue;
+      written.push([key, previous]);
+    }
+    return true;
+  } catch {
+    for (const [key, previous] of written.reverse()) {
+      try {
+        if (previous === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, previous);
+      } catch { /* The browser may have revoked storage access altogether. */ }
+    }
+    warnAboutStorage();
+    return false;
+  }
+}
+
+function renderPracticeWeek(weak) {
+  const chart = document.querySelector("#weekChart");
+  if (!chart || !document.querySelector(".parent-view.active")) return;
+  const today = new Date(Date.now() + 9 * 3600000);
+  const days = Array.from({length:7}, (_, index) => {
+    const day = new Date(today.getTime() - (6 - index) * 86400000);
+    const count = index === 6 ? state.solvedToday : Number(readProgress("hp_solved_" + day.toISOString().slice(0,10)));
+    return {label:(day.getUTCMonth()+1) + "/" + day.getUTCDate(), count:Math.max(0, Math.floor(count || 0))};
+  });
+  const highest = Math.max(1,...days.map(day => day.count));
+  const total = days.reduce((n,day) => n + day.count,0);
+  const active = days.filter(day => day.count).length;
+  setText("#weekText", total ? active + "日で " + total + "問クリア" : "最初の1問を解くと、ここに記録が残ります。");
+  chart.replaceChildren(...days.map(({label,count}) => {
+    const item = document.createElement("li");
+    const bar = document.createElement("i");
+    bar.style.height = Math.round(46 * count / highest + 3) + "px";
+    const mark = document.createElement("strong");
+    mark.textContent = count + "問";
+    item.setAttribute("aria-label", label + " に " + count + "問");
+    item.append(mark,bar,label);
+    return item;
+  }));
+  const tip = document.querySelector("#parentTip");
+  const label = weak?.[0] || "";
+  const [url,title] = label.includes("九九") ? ["kuku-table","九九表で苦手な段をいっしょに確認"]
+    : isDivisionWeakness(label) ? ["seo-parent-division-help","割り算で手が止まった時の声かけ"]
+    : label.includes("くり上がり") ? ["seo-parent-carry-help","繰り上がりを忘れた時の声かけ"]
+    : label ? ["seo-calculation-mistakes","計算ミスを一緒に見直すコツ"] : ["parent-guide","家庭での練習の進め方"];
+  tip.href = "./" + url;
+  tip.textContent = title;
 }
 
 function renderParentDashboard() {
@@ -2062,6 +2299,7 @@ function renderParentDashboard() {
   };
   const weak = topWeakness();
 
+  renderPracticeWeek(weak);
   if (els.parentSolvedToday) els.parentSolvedToday.textContent = `${solvedToday} / ${goal}`;
   if (els.parentGoalText) {
     els.parentGoalText.textContent = left > 0 ? `今日の目標まで、あと${left}問。` : "今日の目標を達成しました。";
@@ -2108,10 +2346,26 @@ function topWeakness() {
 }
 
 function updateProgress() {
+  refreshPracticeDay();
   const goal = Math.max(1, Number(state.settings.dailyGoal) || 3);
   const done = Number(state.solvedToday) || 0;
-  setText('#dailyLearningTitle', done >= goal ? 'きょうの目標、達成！' : `きょうの目標は${goal}問`);
-  setText('#dailyLearningText', done > 0 ? `きょうは${done}問できたね。${done >= goal ? 'がんばった自分に拍手！' : `あと${goal - done}問。1問ずつ進めよう。`}` : '1問からでも大丈夫。自分のペースで進めよう。');
+  const returning = state.stars > 0;
+  setText("#playLabel", returning ? (done >= goal ? "もう3問あそぶ" : "きょうの3問に挑戦") : "まずは1問あそぶ");
+  setText("#todayDone", "きょう " + done + "問" + (done >= goal ? "　目標達成！" : " ／ 目標 " + goal + "問"));
+  document.querySelector("#dayStrip").hidden = !returning;
+  document.querySelector("#homeReview").hidden = !topWeakness();
+  document.querySelector("#playGacha").hidden = state.coins < GACHA_COST;
+  const buddy = ((state.selectedCompanion !== "main" || ownedPrizeCount() > 1) && GACHA_PRIZES.find(prize => prize.key === state.selectedCompanion)) || GACHA_PRIZES[49];
+  const sidePortraits = [document.querySelector(".cat-left"), document.querySelector(".cat-right")];
+  [GACHA_PRIZES[4], GACHA_PRIZES[22]].forEach((cat,index) => {
+    const friend = cat === buddy ? GACHA_PRIZES[0] : cat;
+    sidePortraits[index].src = friend.image;
+    sidePortraits[index].alt = friend.name;
+  });
+  const portrait = document.querySelector("#forestBuddy");
+  portrait.src = buddy.image;
+  portrait.alt = buddy.name;
+  document.querySelector("#forestSum").innerHTML = returning ? "全50種類 <b>★</b>" : "12 × 3 = <b>？</b>";
   const dailyProgress = document.querySelector('#dailyLearningProgress');
   if (dailyProgress) { dailyProgress.max = goal; dailyProgress.value = Math.min(done, goal); }
   els.streak.textContent = state.streak;
@@ -2127,16 +2381,13 @@ function updateProgress() {
     missionText.textContent =
       coin.ready > 0 ? `ガチャを${coin.ready}回まわせます。` : `あと${coin.need}コインでガチャ。1問ずつためよう。`;
   }
-  if (els.homeCoinText) els.homeCoinText.textContent = `${state.coins}コイン`;
-  if (els.homeGachaText) {
-    els.homeGachaText.textContent =
-      coin.ready > 0
-        ? `ガチャを${coin.ready}回まわせるよ！`
-        : `あと${coin.need}コインでガチャ！`;
-  }
-  const homeGachaProgress = document.querySelector('#homeGachaProgress');
-  if (homeGachaProgress) homeGachaProgress.value = coin.ready > 0 ? 100 : state.coins % GACHA_COST;
-  setText('#homeGachaButton', coin.ready > 0 ? `ガチャへ（${coin.ready}回まわせる）` : 'ガチャとキャラを見る');
+  if (els.homeCoinText) els.homeCoinText.textContent = state.coins.toLocaleString("ja-JP") + "コイン";
+  const ready = coin.ready > 0;
+  setText("#homeGachaText", ready ? coin.ready + "回まわせるよ！"
+    : returning ? "あと" + coin.need + "コイン" : "はじめは1問で1回！");
+  setText("#homeGachaLabel", ready ? "ガチャをまわす" : "ガチャを見る");
+  document.querySelector("#homeGachaProgress").value = ready ? 100 : state.coins % GACHA_COST;
+  document.querySelector("#homeGachaButton").classList.toggle("ready", ready);
   els.badgeList.innerHTML =
     coin.ready > 0 ? '<span class="badge">ガチャOK</span>' : '<span class="badge">あと' + coin.need + 'コイン</span>';
   updateComboPanel();
@@ -2177,6 +2428,7 @@ function updateComboPanel() {
 function updatePlayRewardPanel() {
   if (!els.playRewardTitle || !els.playRewardText || !els.playRewardProgress) return;
   const coin = coinProgress();
+  setText(".play-reward-panel .eyebrow", state.problem?.kind === "multiplyFill" ? "九九のごほうび" : "ガチャまで");
   if (state.problem?.kind === "multiplyFill" || state.mode === "multiplyFill") {
     const next = nextBackgroundQuestInfo();
     els.playRewardTitle.textContent = next.complete ? "背景コンプリート" : `背景まであと${next.left}問`;
@@ -2313,7 +2565,7 @@ function renderGachaUi() {
       els.gachaResultText.textContent = "100コインためるとガチャに挑戦できます。";
     }
   }
-  if (els.gachaPrizePreview) {
+  if (els.gachaPrizePreview && gachaView?.classList.contains("active")) {
     els.gachaPrizePreview.innerHTML = [0, 4, 22, 31, 39, 44, 45, 49].map(index => GACHA_PRIZES[index])
       .map((prize) => {
         const owned = ownedPrize(prize);
@@ -2338,6 +2590,7 @@ function rollGacha() {
   gachaView?.classList.add("rolling", `rarity-${prize.rarity}`);
   state.gachaRolling = true;
   state.coins -= GACHA_COST;
+  earnSticker("gacha");
   if (alreadyOwned) {
     state.gachaFragments += fragmentsEarned;
   } else {
@@ -2415,7 +2668,7 @@ function updateCompanion(event = "") {
       return `<span class="${stateClass}"><b><span class="map-tile-icon">${tileIcon}</span>${runner}</b><small>${index + 1}</small></span>`;
     }).join("");
   }
-  if (els.rewardShelf) {
+  if (els.rewardShelf && document.querySelector(".rewards-view.active")) {
     const activeFilter = RARITY_ORDER.includes(state.rewardFilter) ? state.rewardFilter : "all";
     const filteredRewards = GACHA_PRIZES.filter((reward) => activeFilter === "all" || reward.rarity === activeFilter);
     const filterHtml = ["all", ...RARITY_ORDER].map((filter) => {
@@ -2450,7 +2703,7 @@ function updateCompanion(event = "") {
       const unlocked = frameLevel > 0;
       const selected = state.backgroundQuest.selected === background.id;
       const frame = BACKGROUND_FRAMES.find((item) => item.level === frameLevel) || BACKGROUND_FRAMES[0];
-      return `<div class="background-card ${unlocked ? "owned" : "locked"} ${selected ? "selected" : ""} ${frame.className}"><span class="background-thumb" style="background-image:url('${background.image}')"></span><strong>${unlocked ? background.name : "？？？"}</strong><small>${unlocked ? frame.name : "まだ見つかっていません"}</small><button class="mini-action-button" type="button" data-background-select="${background.id}" ${unlocked && !selected ? "" : "disabled"}>${selected ? "ホーム背景" : unlocked ? "背景にする" : "ロック中"}</button></div>`;
+      return `<div class="background-card ${unlocked ? "owned" : "locked"} ${selected ? "selected" : ""} ${frame.className}"><span class="background-thumb" ${unlocked ? 'style="background-image:url(' + background.image.replace('quest-v1-16x9/', 'quest-v1/') + ')"' : ''}></span><strong>${unlocked ? background.name : "？？？"}</strong><small>${unlocked ? frame.name : "まだ見つかっていません"}</small><button class="mini-action-button" type="button" data-background-select="${background.id}" ${unlocked && !selected ? "" : "disabled"}>${selected ? "ホーム背景" : unlocked ? "背景にする" : "ロック中"}</button></div>`;
     }).join("");
     els.rewardShelf.innerHTML = `
       <section class="reward-section reward-overview"><div class="reward-summary-grid"><div><p class="eyebrow">キャラ</p><strong>${ownedPrizeCount()} / ${GACHA_PRIZES.length}体</strong><span>相棒にしたいキャラを選べます。</span></div><div><p class="eyebrow">かけら</p><strong>${state.gachaFragments}こ</strong><span>重複したキャラはかけらになります。</span></div><div><p class="eyebrow">称号</p><strong>${titleBadgeCount()} / ${TITLE_BADGES.length}こ</strong><span>続けると解放されます。</span></div><div class="rarity-chip-row">${raritySummaryHtml()}</div></div></section>
@@ -2462,7 +2715,10 @@ function updateCompanion(event = "") {
   }
   renderParentDashboard();
   const weak = topWeakness();
-  if (els.weakPointText) els.weakPointText.textContent = weak ? `いまは「${weak[0]}」を多めに練習するとよさそう。` : "まだ苦手記録はありません。";
+  if (els.weakPointText) els.weakPointText.textContent = weak
+    ? "「" + weak[0] + "」をもう一度やってみよう。"
+    : "まだまちがえた問題はないよ。好きなコースをえらんでみよう！";
+  if (els.reviewButton) els.reviewButton.textContent = weak ? "復習をはじめる" : "練習の種類をえらぶ";
   if (els.coachMessage) {
     const messages = {
       complete: state.lastPraise || "順番を守って最後までできたね。",
@@ -2473,40 +2729,49 @@ function updateCompanion(event = "") {
   }
 }
 function parseCustomProblem(text) {
-  const cleaned = text.replace(/\s/g, "").replace("×", "*").replace("÷", "/");
-  let match = cleaned.match(/^(\d+)\*(\d+)$/);
-  if (match) {
-    const top = Number(match[1]);
-    const bottom = Number(match[2]);
-    const bottomDigits = String(bottom).split("").reverse().map(Number);
-    const partials = bottomDigits.map((digit, index) => top * digit * 10 ** index);
-    const rawPartials = bottomDigits.map((digit) => top * digit);
-    const answer = top * bottom;
-    const width = Math.max(String(answer).length, String(top).length, String(bottom).length + 1);
-    return { kind: "multiply", top, bottom, partials, rawPartials, answer, width };
-  }
-  match = cleaned.match(/^(\d+)\/(\d+)$/);
-  if (match) {
-    const dividend = Number(match[1]);
-    const divisor = Number(match[2]);
-    if (divisor === 0) return null;
-    const quotient = Math.floor(dividend / divisor);
-    const remainder = dividend % divisor;
-    const product = divisor * quotient;
-    return { kind: "divide", divisor, dividend, quotient, product, remainder };
-  }
-  return null;
+  const cleaned = text.normalize("NFKC").replace(/\s/g, "").replace(/[×xX]/, "*").replace("÷","/");
+  let match = cleaned.match(/^([1-9]\d{0,2})\*([1-9]\d{0,2})$/);
+  if (match) return buildMultiplyProblem(Number(match[1]), Number(match[2]));
+  match = cleaned.match(/^([1-9]\d{0,5})\/([1-9]\d?)$/);
+  if (!match) return null;
+  const a = Number(match[1]), b = Number(match[2]);
+  return buildDivideProblem(b, Math.floor(a / b), a % b);
 }
+function buildReviewProblem(label) {
+  const p = state.reviewProblems[label];
+  if (p?.kind === "multiplyFill" && [p.left, p.right].every(n => Number.isInteger(n) && n > 0 && n <= 9)) {
+    return buildMultiplyFillProblem(p.left, p.right, p.missingSide === "left" ? "left" : "right");
+  }
+  if (p?.kind === "divide" && Number.isSafeInteger(p.dividend) && p.dividend >= 0 && Number.isSafeInteger(p.divisor) && p.divisor > 0) {
+    return buildDivideProblem(p.divisor, Math.floor(p.dividend / p.divisor), p.dividend % p.divisor);
+  }
+  if (p?.kind === "multiply" && [p.top, p.bottom, p.top * p.bottom].every(n => Number.isSafeInteger(n) && n >= 0)) {
+    return buildMultiplyProblem(p.top, p.bottom);
+  }
+  // Older progress records contain only a skill label.
+  if (label.includes("九九")) return makeMultiplyFillProblem();
+  if (isDivisionWeakness(label)) return buildDivideProblem(3, 24);
+  return buildMultiplyProblem(23, 4);
+}
+
 function startReviewProblem() {
   const weak = topWeakness();
   if (!weak) {
-    els.feedback.textContent = "まだ復習する苦手記録はありません。まずは1問やってみよう。";
-    els.feedback.className = "feedback try";
+    showView("courseSelect");
     return;
   }
-  state.customProblem = weak[0].includes("わり") || ["かける", "ひく", "おろす", "商"].includes(weak[0])
-    ? makeDivideProblem()
-    : makeMultiplyProblem();
+  state.kukuTable = 0;
+  state.reviewMode = true;
+  const problem = buildReviewProblem(weak[0]);
+  const course = problem.kind === "multiplyFill" ? "multiplyFill"
+    : problem.kind === "divide" ? (problem.remainder ? "divideCave" : "divideRiver")
+    : problem.bottom >= 100 ? "multiplyCastle" : problem.bottom >= 10 ? "multiplyMountain"
+    : problem.top < 10 ? "starter" : "multiplyForest";
+  state.course = course;
+  state.mode = COURSES[course].mode;
+  state.level = COURSES[course].level;
+  state.customProblem = problem;
+  els.courseButtons.forEach(item => item.classList.toggle("active", item.dataset.course === course));
   showView("challenge");
   renderProblem();
 }
@@ -2518,22 +2783,31 @@ function startParentReview() {
   }
   showView("review");
 }
-function playTone(type) {
+function playSuccessTone() {
   if (!state.settings.sound) return;
   const AudioContext = window.AudioContext || window.webkitAudioContext;
   if (!AudioContext) return;
-  const ctx = new AudioContext();
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.frequency.value = type === "success" ? 720 : 260;
-  gain.gain.value = 0.05;
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start();
-  window.setTimeout(() => {
-    osc.stop();
-    ctx.close();
-  }, 120);
+  let ctx;
+  const release = async () => {
+    try { await ctx?.close(); } catch { /* Already closed by the browser. */ }
+  };
+  try {
+    ctx = new AudioContext();
+    if (ctx.state === "suspended") return release();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.frequency.value = 720;
+    gain.gain.setValueAtTime(0.04, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.12);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.onended = release;
+    osc.start();
+    osc.stop(ctx.currentTime + 0.12);
+  } catch {
+    // Audio is optional, even if the browser blocks the context.
+    release();
+  }
 }
 
 function initSettingsUi() {
@@ -2543,7 +2817,8 @@ function initSettingsUi() {
 }
 
 function saveSettingsFromUi() {
-  state.settings.dailyGoal = Math.max(1, Math.min(20, Number(els.dailyGoal?.value || 3)));
+  state.settings.dailyGoal = Math.max(1, Math.min(20, Math.round(Number(els.dailyGoal?.value) || 3)));
+  if (els.dailyGoal) els.dailyGoal.value = state.settings.dailyGoal;
   state.settings.focus = els.practiceFocus?.value || "all";
   state.settings.sound = !!els.soundToggle?.checked;
   saveProgress();
@@ -2578,7 +2853,7 @@ function resetRewardData(type) {
     state.lastGachaPrize = null;
   }
 
-  saveProgress();
+  const saved = saveProgress();
   updateProgress();
   const doneMessage =
     type === "coins"
@@ -2586,7 +2861,7 @@ function resetRewardData(type) {
       : type === "gacha"
         ? "キャラ景品を空に戻しました。"
         : "コインとキャラ景品をリセットしました。";
-  showParentResetMessage(doneMessage);
+  showParentResetMessage(saved ? doneMessage : "今回の画面だけリセットしました。端末には保存できませんでした。");
 }
 
 function resetAllProgressData() {
@@ -2595,9 +2870,6 @@ function resetAllProgressData() {
   if (!window.confirm(message)) return;
 
   const preservedSettings = state.settings;
-  Object.keys(localStorage)
-    .filter((key) => key.startsWith("hp_") && key !== "hp_settings")
-    .forEach((key) => localStorage.removeItem(key));
 
   state.mode = "auto";
   state.level = 1;
@@ -2617,6 +2889,7 @@ function resetAllProgressData() {
   state.settings = preservedSettings;
   state.history = [];
   state.weak = {};
+  state.reviewProblems = {};
   state.rewards = [];
   state.stickers = {};
   state.gachaCollection = { main: 1 };
@@ -2631,12 +2904,12 @@ function resetAllProgressData() {
   state.lastPraise = "";
 
   els.courseButtons.forEach((item) => item.classList.toggle("active", item.dataset.course === "autoAdventure"));
-  saveProgress();
+  const saved = saveProgress({ clearPastDays: true });
   initSettingsUi();
   updateProgress();
   updateCompanion("main");
   renderProblem();
-  showParentResetMessage("すべての記録をリセットしました。");
+  showParentResetMessage(saved ? "すべての記録をリセットしました。" : "今回の画面だけリセットしました。端末には保存できませんでした。");
 }
 function registerOffline() {
   if (!("serviceWorker" in navigator)) return;
@@ -2664,41 +2937,100 @@ els.modeButtons.forEach((button) => {
   });
 });
 
+function openCourse(key, options = {}) {
+  const course = COURSES[key];
+  state.trialMode = !!options.trial;
+  state.sessionRemaining = options.mission ? 3 : 0;
+  state.sessionCoins = 0;
+  state.kukuTable = options.table || 0;
+  state.kukuDeck = [];
+  state.reviewMode = false;
+  state.course = key;
+  state.mode = course.mode;
+  state.level = course.level;
+  state.customProblem = options.problem || null;
+  els.courseButtons.forEach((item) => item.classList.toggle("active", item.dataset.course === key));
+  state.missionStarted = false;
+  renderProblem();
+  showView("challenge");
+}
+
+function startMission() {
+  openCourse("autoAdventure", {mission: true});
+}
+
+function startTables(table) {
+  openCourse("multiplyFill", {mission: true, table});
+}
+
+function startCustom(problem) {
+  const course = problem.kind === "divide" ? (problem.remainder ? "divideCave" : "divideRiver")
+    : problem.bottom >= 100 ? "multiplyCastle" : problem.bottom >= 10 ? "multiplyMountain"
+    : problem.top < 10 ? "starter" : "multiplyForest";
+  openCourse(course, {problem});
+}
+
+function customFromForm() {
+  const problem = parseCustomProblem(els.customExpression.value);
+  setText("#customNotice", problem ? "問題のリンクには式だけが入ります。"
+    : "例：445×45 または 117÷9。かけ算は3けたまで、わり算は6けた÷2けたまでの正の整数で入力してください。");
+  if (!problem) els.customExpression.focus();
+  return problem;
+}
+
+async function copyLesson(path, button, notice) {
+  const url = new URL(path, location.href);
+  const status = notice || button.parentElement.querySelector("[role=status]") || document.createElement("span");
+  if (!status.isConnected) {
+    status.setAttribute("role","status");
+    button.after(status);
+  }
+  try {
+    await navigator.clipboard.writeText(url.href);
+    status.textContent = "コピーしました";
+  } catch {
+    status.textContent = "このリンクをコピーしてください。";
+    const link = document.createElement("input");
+    link.readOnly = true;
+    link.setAttribute("aria-label","コピーするリンク");
+    link.value = url.href;
+    status.append(link);
+    link.select();
+  }
+}
+
 els.courseButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    state.trialMode = false;
-    state.sessionRemaining = 0;
-    state.sessionCoins = 0;
-    const course = COURSES[button.dataset.course] || COURSES.starter;
-    els.courseButtons.forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
-    state.course = button.dataset.course;
-    state.mode = course.mode;
-    state.level = course.level;
-    els.courseControls?.classList.add("compact");
-    if (els.toggleCourses) els.toggleCourses.textContent = "コース変更";
-    renderProblem();
-    showView("challenge");
-  });
+  button.addEventListener("click", () => openCourse(button.dataset.course));
+});
+document.querySelectorAll("[data-home-course]").forEach((button) => {
+  button.addEventListener("click", () => openCourse(button.dataset.homeCourse, {mission:true}));
+});
+document.querySelectorAll("[data-table]").forEach((button) => {
+  button.addEventListener("click", () => startTables(Number(button.dataset.table)));
+});
+document.querySelectorAll("[data-copy]").forEach((button) => {
+  button.addEventListener("click", () => copyLesson(button.dataset.copy, button));
 });
 
-document.querySelectorAll("[data-home-course]").forEach((button) => {
-  button.addEventListener("click", () => {
-    state.trialMode = false;
-    state.sessionRemaining = 0;
-    state.sessionCoins = 0;
-    const key = button.dataset.homeCourse;
-    const course = COURSES[key] || COURSES.multiplyFill;
-    const courseButton = document.querySelector(`.course-card[data-course="${key}"]`);
-    els.courseButtons.forEach((item) => item.classList.remove("active"));
-    courseButton?.classList.add("active");
-    state.course = key;
-    state.mode = course.mode;
-    state.level = course.level;
-    renderProblem();
-    showView("challenge");
-  });
+document.querySelector("#courseBack").addEventListener("click", goBackView);
+document.querySelector("#copyProblem").addEventListener("click", (event) => {
+  const problem = customFromForm();
+  if (!problem) return;
+  const expression = problem.kind === "divide"
+    ? problem.dividend + "d" + problem.divisor : problem.top + "x" + problem.bottom;
+  copyLesson("./#problem=" + expression, event.currentTarget, document.querySelector("#customNotice"));
 });
+els.customForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const problem = customFromForm();
+  if (problem) startCustom(problem);
+});
+document.querySelector('#gachaEarnButton')?.addEventListener('click', () => document.querySelector('#tryOneProblem').click());
+document.querySelector('#tryOneProblem')?.addEventListener('click', () => {
+  if (state.stars > 0) return startMission();
+  openCourse("multiplyForest", {trial:true, problem:buildMultiplyProblem(12,3)});
+});
+
 
 els.toggleCourses?.addEventListener("click", () => {
   showView("courseSelect");
@@ -2716,19 +3048,6 @@ els.gachaButton?.addEventListener("click", rollGacha);
 
 document.querySelectorAll("[data-nav]").forEach((button) => {
   button.addEventListener("click", () => showView(button.getAttribute("data-nav")));
-});
-
-els.customForm?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const problem = parseCustomProblem(els.customExpression.value);
-  if (!problem) {
-    els.feedback.textContent = "式は 445×45 や 117÷9 の形で入れてください。";
-    els.feedback.className = "feedback try";
-    return;
-  }
-  state.customProblem = problem;
-  showView("challenge");
-  renderProblem();
 });
 
 els.reviewButton?.addEventListener("click", startReviewProblem);
@@ -2783,68 +3102,31 @@ els.rewardShelf?.addEventListener("click", (event) => {
   }
 });
 
-function startMission() {
-  document.querySelector('.course-card[data-course="autoAdventure"]')?.click();
-  state.sessionRemaining = 3;
-  state.sessionCoins = 0;
-  window.learningUsage?.missionStart();
-  renderProblem();
-}
-
-document.querySelector('#startMission')?.addEventListener('click', startMission);
-document.querySelector('#gachaEarnButton')?.addEventListener('click', startMission);
-document.querySelector('#tryOneProblem')?.addEventListener('click', () => {
-  document.querySelector('.course-card[data-course="multiplyForest"]')?.click();
-  state.trialMode = true;
-  state.customProblem = buildMultiplyProblem(12, 3);
-  renderProblem();
-});
-
 applyJapaneseLabels();
 initSettingsUi();
 setCharacterMood("main");
 updateProgress();
 registerOffline();
-renderProblem();
 
 // A guide's practice button opens its matching worked example directly.
 const practiceParams = new URLSearchParams(window.location.search);
 const practiceLink = practiceParams.get('practice');
-if (practiceLink === 'kuku') {
-  document.querySelector('.course-card[data-course="multiplyFill"]')?.click();
+const tableKey = practiceParams.get("table");
+const shared = /^#problem=(\d{1,6})([xd])(\d{1,3})$/.exec(window.location.hash);
+const sharedProblem = shared && parseCustomProblem(shared[1] + (shared[2] === "x" ? "*" : "/") + shared[3]);
+if (sharedProblem) {
+  startCustom(sharedProblem);
+} else if (practiceLink === 'kuku') {
+  startTables(/^[1-9]$/.test(tableKey) ? Number(tableKey) : 0);
 } else if (practiceLink === 'multiply' || practiceLink === 'divide') {
   const course = practiceLink === 'multiply' ? 'multiplyForest' : 'divideRiver';
-  document.querySelector(`.course-card[data-course="${course}"]`)?.click();
   const guideExamples = practiceLink === 'multiply'
     ? { '19x7': [19, 7], '23x4': [23, 4], '26x3': [26, 3] }
     : { '72d3': [3, 24], '84d3': [3, 28], '306d3': [3, 102] };
   const exampleKey = practiceParams.get('example');
   const example = guideExamples[Object.hasOwn(guideExamples, exampleKey)
     ? exampleKey : practiceLink === 'multiply' ? '23x4' : '84d3'];
-  state.customProblem = practiceLink === 'multiply'
+  const problem = practiceLink === 'multiply'
     ? buildMultiplyProblem(...example) : buildDivideProblem(...example);
-  renderProblem();
+  openCourse(course, {problem, mission:true});
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

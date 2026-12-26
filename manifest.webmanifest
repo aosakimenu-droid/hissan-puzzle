@@ -1,18 +1,33 @@
 {
   "name": "ひっさんパズル - 筆算パズル",
   "short_name": "筆算パズル",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fffaf1",
-  "theme_color": "#fffaf1",
+  "background_color": "#f9f8ef",
+  "theme_color": "#f9f8ef",
   "description": "小学生が掛け算と割り算の筆算を順番に練習する無料の筆算パズルゲーム",
   "icons": [
     {
-      "src": "./assets/characters/character-main.png",
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/png"
+    }
+  ],
+  "id": "./",
+  "shortcuts": [
+    {
+      "name": "九九あなうめ",
+      "url": "./?practice=kuku"
+    },
+    {
+      "name": "筆算プリント",
+      "url": "./print-practice"
     }
   ]
 }

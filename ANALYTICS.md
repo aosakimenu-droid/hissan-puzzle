@@ -12,7 +12,7 @@ Production Pages binding: `LEARNING_DB` → `hissan-puzzle-learning` (D1). Initi
 | --- | --- |
 | practice_start | First nonempty answer checked during this page load. Merely loading a problem does not count. |
 | first_problem_complete | First problem completed during the same page load, including one solved with hints. Showing an answer alone does not count; completing a fresh retry does. |
-| mission_start | Each click starting a three-problem mission. Abandoning and restarting counts another mission start. |
+| mission_start | From 2026-12-26, first nonempty answer checked in each three-problem mission, including linked exercises. Earlier releases counted the mission button click. Abandoning and restarting can count another mission start. |
 | mission_complete | Three problems completed in one mission. |
 | return_practice | First practice in a page load when the last practice date stored in this browser is an earlier Tokyo date. This is a coarse indication, not unique-user retention. |
 

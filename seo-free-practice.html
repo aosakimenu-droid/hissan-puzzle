@@ -6,11 +6,13 @@
     <title>無料の筆算練習ゲーム｜内容・使い方・タブレット対応 | ひっさんパズル</title>
     <meta name="description" content="小学生向けの無料筆算ゲーム。掛け算・割り算の途中計算を1マスずつ練習できます。実際の画面、練習できる内容、タブレットでの使い方を紹介。登録不要で23×4・84÷3・九九穴埋めからすぐ始められます。" />
     <link rel="canonical" href="https://hissan-puzzle.pages.dev/seo-free-practice" />
-    <link rel="stylesheet" href="parent-pages.css?v=6" />
+    <link rel="stylesheet" href="parent-pages.css?v=7" />
+    <link rel="icon" href="./assets/icon-192.png" />
+    <script src="./guide-quiz.js?v=1" defer></script>
     <meta property="og:title" content="無料の筆算練習ゲーム｜途中計算を1マスずつ" />
     <meta property="og:description" content="掛け算・割り算・九九穴埋めを、登録せずブラウザですぐ練習。実際の画面と使い方を見られます。" />
     <meta property="og:image" content="https://hissan-puzzle.pages.dev/assets/practice-preview-v1.jpg" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"無料の筆算ゲームで、途中の「次はどこ？」を練習しよう。","inLanguage":"ja","educationalLevel":"小学生","isAccessibleForFree":true,"url":"https://hissan-puzzle.pages.dev/seo-free-practice","dateModified":"2026-11-05"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"小学生の無料筆算ゲームの遊び方","inLanguage":"ja","educationalLevel":"小学生","isAccessibleForFree":true,"url":"https://hissan-puzzle.pages.dev/seo-free-practice","dateModified":"2026-12-26"}</script>
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:site_name" content="ひっさんパズル" />
@@ -18,15 +20,24 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://hissan-puzzle.pages.dev/"},{"@type":"ListItem","position":2,"name":"筆算の学び方","item":"https://hissan-puzzle.pages.dev/parent-guide"},{"@type":"ListItem","position":3,"name":"無料の筆算練習ゲームの使い方","item":"https://hissan-puzzle.pages.dev/seo-free-practice"}]}</script>
   </head>
   <body>
-    <main class="page">
+    <main class="page guide-page">
       <nav class="nav"><a class="brand" href="./">ひっさんパズル</a><a class="home-link" href="./">アプリへ戻る</a></nav>
       <nav class="breadcrumbs" aria-label="パンくず"><a href="./">ホーム</a><span aria-hidden="true">›</span><a href="./parent-guide">筆算の学び方</a><span aria-hidden="true">›</span><span>無料の筆算練習ゲームの使い方</span></nav>
-      <header class="hero">
-        <p class="eyebrow">無料の筆算練習</p>
-        <h1>無料の筆算ゲームで、途中の「次はどこ？」を練習しよう。</h1>
-        <p class="lead">ひっさんパズルは、掛け算・割り算の答えだけでなく、繰り上がりや途中計算も1マスずつ入力する小学生向けゲームです。無料・登録不要。スマホ、タブレット、PCのブラウザで始められます。</p>
-        <div class="practice-starts" aria-label="練習を選ぶ"><a class="cta" href="./?practice=multiply">掛け算：23×4をやってみる</a><a class="sub-cta" href="./?practice=divide">割り算：84÷3をやってみる</a><a class="sub-cta" href="./?practice=kuku">九九穴埋めで遊ぶ</a></div>
-        <p class="mini-copy">インストールは不要です。学校などの端末では、利用できるサイトの制限に従ってください。</p>
+      <header class="hero guide-hero">
+        <div class="guide-intro">
+          <p class="eyebrow">はじめての方へ <span>無料・登録不要</span></p>
+          <h1>小学生の無料筆算ゲームの遊び方</h1>
+          <p class="lead">掛け算・割り算・九九の3つから選べます。オレンジのマスを順に埋めて、一問ずつコインを集めよう。タブレットやスマホで、登録なしですぐに遊べます。</p>
+          <div class="practice-starts"><a class="cta" href="./?practice=multiply">掛け算 23×4</a><a class="sub-cta" href="./?practice=divide">割り算 84÷3</a><a class="sub-cta" href="./?practice=kuku">九九穴埋め</a></div>
+          <a class="sheet-link" href="./print-practice">筆算・九九のプリントを作る（6問・答え付き）</a>
+        </div>
+        <div class="quiz-card" data-quiz="2">
+          <div class="quiz-top"><img src="./assets/characters/character-cheer.webp" width="68" height="68" alt="" /><strong>ここで1問！</strong></div>
+          <div id="quick-question"><span class="quiz-equation">23 × 4</span>3×4＝12。一の位に書く数は？</div>
+          <div class="quiz-choices" role="group" aria-labelledby="quick-question" hidden><button type="button" aria-pressed="false" data-hint="1は十の位に送るよ。12の一の位を見てみよう。">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false" data-hint="4はかける数だね。3を4つ集めた12の一の位は？">4</button></div>
+          <p class="quiz-feedback" role="status" aria-atomic="true"></p>
+          <details><summary>答えと考え方</summary><p>一の位は2。もう一つの数字、1は十の位で使おう。</p></details>
+        </div>
       </header>
       <section aria-labelledby="preview-title">
         <h2 id="preview-title">こんな画面で、筆算の途中を練習します</h2>
@@ -38,21 +49,21 @@
         <div class="grid three">
           <div class="card"><h3>掛け算の筆算</h3><p>2けた×1けたの繰り上がりから、2けた×2けたなどへ。小さい繰り上がりも入力します。</p><a href="./seo-multiplication">23×4の解き方を見る</a></div>
           <div class="card"><h3>割り算の筆算</h3><p>商を書き、かける・ひく・おろすを順番に練習。あまりのあるコースも選べます。</p><a href="./seo-division">84÷3の解き方を見る</a></div>
-          <div class="card"><h3>九九穴埋め</h3><p>4×□＝32のように、かくれた数を見つけます。まず九九から取り組みたい時に。</p><a href="./seo-kuku-fill">答え付きの九九穴埋め10問を見る</a></div>
+          <div class="card"><h3>九九穴埋め</h3><p>4×□＝32のように、かくれた数を見つけます。<a href="./kuku-table">九九表</a>で好きな段だけ確認することもできます。</p><a href="./seo-kuku-fill">答え付きの九九穴埋め10問を見る</a></div>
         </div>
       </section>
       <section>
         <h2>タブレットでの遊び方：まずは1問から</h2>
-        <ol class="lesson-steps"><li><strong>上のボタンから練習を選ぶ。</strong><p>掛け算なら23×4、割り算なら84÷3の例題が直接開きます。続けて別の問題やコースにも進めます。</p></li><li><strong>オレンジのマスに数字を入れる。</strong><p>タブレットでは画面の数字ボタン、PCではキーボードも使えます。「このマスを確認」で次の手順へ進みます。</p></li><li><strong>迷ったらヒントを見て確かめる。</strong><p>答えを見ることもできます。見た後は同じ問題への再挑戦で、手順を試せます。</p></li></ol>
-        <p>解けるとコインがたまり、ガチャでキャラクターを集められます。ホームには3問ミッションもあります。最初は1問から、お子さんの様子に合わせて使ってください。</p>
+        <ol class="lesson-steps"><li><strong>上のボタンから練習を選ぶ。</strong><p>掛け算なら23×4、割り算なら84÷3の例題が直接開きます。続けて別の問題やコースにも進めます。</p></li><li><strong>オレンジのマスに数字を入れる。</strong><p>タブレットでは画面の数字ボタン、PCではキーボードも使えます。数字が合うと自動で次のマスへ進みます。</p></li><li><strong>迷ったらヒントを見て確かめる。</strong><p>答えを見ることもできます。見た後は同じ問題への再挑戦で、手順を試せます。</p></li></ol>
+        <p>初めての1問を解くと、ガチャ1回分の100コインがたまります。ヒントを使っても大丈夫です。最初は1問から、お子さんの様子に合わせて使ってください。</p>
       </section>
       <section>
         <h2>家庭で使う前によくある質問</h2>
         <details><summary>料金や会員登録は必要ですか？</summary><p>無料で使えます。会員登録やアプリのインストールは必要ありません。</p></details>
         <details><summary>どんな子の練習に向いていますか？</summary><p>九九を学んでいて、掛け算・割り算の筆算を練習したい小学生を想定しています。九九の確認から始めたい場合は、九九穴埋めを選べます。</p></details>
-        <details><summary>学習記録はどこに残りますか？</summary><p>解いた問題の記録やコインは、その端末のブラウザ内に保存されます。ブラウザのデータを消すと失われ、別の端末とは自動で共有されません。親モードから履歴を確認できます。利用状況の匿名集計については<a href="./privacy">プライバシーポリシー</a>をご覧ください。</p></details>
+        <details><summary>学習記録はどこに残りますか？</summary><p>解いた問題の記録やコインは、その端末のブラウザ内に保存されます。ブラウザのデータを消すと失われ、別の端末とは自動で共有されません。ホームの「学習記録」から履歴を確認できます。利用状況の匿名集計については<a href="./privacy">プライバシーポリシー</a>をご覧ください。</p></details>
         <details><summary>紙の筆算と併用できますか？</summary><p>できます。画面で順番を確かめた後、同じ式をノートに書いてみてください。繰り上がりの書く位置などは、学校で習った方法と比べながら使えます。</p></details>
-        <p class="mini-copy">2026年11月5日更新。作成：ひっさんパズル運営。<a href="./about">サイトについて</a></p>
+        <p class="mini-copy">2026年12月26日更新。作成：ひっさんパズル運営。<a href="./about">サイトについて</a></p>
       </section>
       <section>
         <h2>関連ページ</h2>

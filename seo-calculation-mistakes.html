@@ -3,41 +3,54 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>計算ミスが多い小学生へ | 筆算の見直しをやさしく練習</title>
-    <meta name="description" content="計算ミスが多い小学生向けに、掛け算・割り算の筆算でどこがずれたかを責めずに見つける練習方法を紹介します。" />
+    <title>小学生の計算ミスを見直す練習｜筆算でよくある3つの間違い | ひっさんパズル</title>
+    <meta name="description" content="23×4を82と書いたら、一の位の2は合っています。次は小さく書いた1を探しましょう。繰り上がり・位のずれ・あまりを、別々の例で確かめます。" />
     <link rel="canonical" href="https://hissan-puzzle.pages.dev/seo-calculation-mistakes" />
-    <link rel="stylesheet" href="parent-pages.css?v=6" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"計算ミスが多い小学生へ","inLanguage":"ja","url":"https://hissan-puzzle.pages.dev/seo-calculation-mistakes"}</script>
+    <link rel="stylesheet" href="parent-pages.css?v=7" />
+    <link rel="icon" href="./assets/icon-192.png" />
+    <script src="./guide-quiz.js?v=1" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"筆算の計算ミスはどこ？ 見直しの練習","inLanguage":"ja","url":"https://hissan-puzzle.pages.dev/seo-calculation-mistakes","dateModified":"2026-12-26"}</script>
+    <meta property="og:image" content="https://hissan-puzzle.pages.dev/assets/practice-preview-v1.jpg" />
+    <meta property="og:image:alt" content="23×4の練習画面。オレンジのマスに繰り上がりを入力するところ" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:site_name" content="ひっさんパズル" />
     <meta property="og:url" content="https://hissan-puzzle.pages.dev/seo-calculation-mistakes" />
-    <meta property="og:title" content="計算ミスが多い小学生へ | 筆算の見直しをやさしく練習" />
-    <meta property="og:description" content="計算ミスが多い小学生向けに、掛け算・割り算の筆算でどこがずれたかを責めずに見つける練習方法を紹介します。" />
+    <meta property="og:title" content="小学生の計算ミスを見直す練習｜筆算でよくある3つの間違い | ひっさんパズル" />
+    <meta property="og:description" content="23×4を82と書いたら、一の位の2は合っています。次は小さく書いた1を探しましょう。繰り上がり・位のずれ・あまりを、別々の例で確かめます。" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://hissan-puzzle.pages.dev/"},{"@type":"ListItem","position":2,"name":"筆算の学び方","item":"https://hissan-puzzle.pages.dev/parent-guide"},{"@type":"ListItem","position":3,"name":"計算ミスの見直し","item":"https://hissan-puzzle.pages.dev/seo-calculation-mistakes"}]}</script>
   </head>
   <body>
-    <main class="page">
+    <main class="page guide-page">
       <nav class="nav"><a class="brand" href="./">ひっさんパズル</a><a class="home-link" href="./">アプリへ戻る</a></nav>
       <nav class="breadcrumbs" aria-label="パンくず"><a href="./">ホーム</a><span aria-hidden="true">›</span><a href="./parent-guide">筆算の学び方</a><span aria-hidden="true">›</span><span>計算ミスの見直し</span></nav>
-      <header class="hero">
-        <p class="eyebrow">計算ミスが気になる時に</p>
-        <h1>ミスは、責めるより「どこでずれたか」を見つける方が伸びます。</h1>
-        <p class="lead">計算ミスが多い時、子どもは「また間違えた」と感じやすくなります。ひっさんパズルでは、1マスずつ入力することで、途中のどこで迷ったかを見つけやすくしています。</p>
-        <a class="cta" href="./">練習をはじめる</a>
+      <header class="hero guide-hero">
+        <div class="guide-intro">
+          <p class="eyebrow">計算ミスが気になる時に <span>無料・登録不要</span></p>
+          <h1>筆算の計算ミスはどこ？ 見直しの練習</h1>
+          <p class="lead">23×4を82と書いたら、一の位の2は合っています。次は小さく書いた1を探しましょう。繰り上がり・位のずれ・あまりを、別々の例で確かめます。</p>
+          <div class="practice-starts"><a class="cta" href="./?practice=multiply&amp;example=23x4">23×4をゲームで練習</a></div>
+          <a class="sheet-link" href="./print-practice?practice=multiply&amp;level=2">繰り上がりのある掛け算のプリント6問・答え付き</a>
+        </div>
+        <div class="quiz-card" data-quiz="9">
+          <div class="quiz-top"><img src="./assets/characters/character-cheer.webp" width="68" height="68" alt="" /><strong>ここで1問！</strong></div>
+          <div id="quick-question"><span class="quiz-equation">23 × 4</span>2×4＝8に、くり上がりの1を足すと？</div>
+          <div class="quiz-choices" role="group" aria-labelledby="quick-question" hidden><button type="button" aria-pressed="false" data-hint="1を足すから、8より1つ大きい数だよ。">7</button><button type="button" aria-pressed="false" data-hint="8は2×4の答え。ここに、3×4で残した1を足すよ。">8</button><button type="button" aria-pressed="false">9</button></div>
+          <p class="quiz-feedback" role="status" aria-atomic="true"></p>
+          <details><summary>答えと考え方</summary><p>8＋1＝9。十の位は9、一の位は2。合わせて92だね。</p></details>
+        </div>
       </header>
       <section>
-        <h2>よくあるミス</h2>
-        <div class="grid three">
-          <div class="card"><strong>繰り上がり忘れ</strong><p>小さく残した数を、次の位で足し忘れることがあります。</p></div>
-          <div class="card"><strong>位のずれ</strong><p>2けた以上の計算で、書く位置が一つずれることがあります。</p></div>
-          <div class="card"><strong>引く順番の混乱</strong><p>割り算の途中で、右の位から引く流れが崩れることがあります。</p></div>
-        </div>
+        <h2>どこでずれた？ 3つの答えを見直そう</h2>
+        <p>次の計算には、それぞれ一つ直すところがあります。最初から全部やり直す前に、どの数字を見ればよいか考えてみましょう。</p>
+        <details><summary>① 23×4を82と書いたら</summary><p>3×4＝12。一の位の2は合っています。十の位は2×4＝8に、繰り上がった1を足して9。答えは92です。<a href="./seo-multiplication">23×4の筆算図を見る</a></p></details>
+        <details><summary>② 306÷3を12と書いたら</summary><p>12×3＝36。元の306とはけた数が違います。最初に書いた1は百の位。十の位にも0を書くと102になり、102×3＝306です。<a href="./seo-division-confusing#zero">商の0の考え方を見る</a></p></details>
+        <details><summary>③ 85÷4を20あまり5と書いたら</summary><p>4×20＋5＝85ですが、5にはまだ4が1回入ります。商を1増やし、あまりを4減らして21あまり1。4×21＋1＝85で、あまりの1は4より小さくなりました。</p></details>
       </section>
       <section>
-        <h2>見直しのコツ</h2>
-        <p>「なぜ間違えたの？」ではなく、「どのマスからずれたかな？」と見ると、子どもは落ち着いて振り返りやすくなります。ミスを責めるより、次に同じ場所で止まらない工夫を見つけることが大切です。</p>
-        <p class="note">できなかった問題を何度も責めるより、少しやさしい問題で成功を積み直す方が続きやすい子もいます。</p>
+        <h2>ノートを閉じる前のチェック</h2>
+        <ul><li>掛け算なら、小さく書いた数を指でたどり、使ったところで丸をつけます。</li><li>割り算なら、商の位置とあまりの大きさを確認します。最後に「割る数×商＋あまり」で元の数に戻るか試します。</li></ul>
       </section>
       <section>
         <h2>関連ページ</h2>

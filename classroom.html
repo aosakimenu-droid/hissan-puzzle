@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>筆算・九九の練習カードを無料印刷｜教室や家庭で配れるQRコード付き | ひっさんパズル</title>
+    <meta name="description" content="A4用紙1枚から作れる小学生向けの算数カード4枚。掛け算の繰り上がり、割り算の手順、九九表、筆算ゲーム、無料プリントをQRコードやリンクで案内できます。" />
+    <link rel="canonical" href="https://hissan-puzzle.pages.dev/classroom" />
+    <link rel="icon" href="./assets/icon-192.png" />
+    <link rel="stylesheet" href="./classroom.css?v=1" />
+    <meta name="theme-color" content="#fff9ec" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="ひっさんパズル" />
+    <meta property="og:url" content="https://hissan-puzzle.pages.dev/classroom" />
+    <meta property="og:title" content="教室や家庭で配れる、筆算・九九の練習カード" />
+    <meta property="og:description" content="1枚に4人分。QRコードから練習をすぐに始められます。A4印刷・登録不要。" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"筆算・九九の練習カード","inLanguage":"ja","educationalLevel":"小学生","learningResourceType":"練習カード","isAccessibleForFree":true,"url":"https://hissan-puzzle.pages.dev/classroom"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://hissan-puzzle.pages.dev/"},{"@type":"ListItem","position":2,"name":"練習カード","item":"https://hissan-puzzle.pages.dev/classroom"}]}</script>
+    <meta property="og:image" content="https://hissan-puzzle.pages.dev/assets/home-preview-v2.jpg" />
+    <meta property="og:image:alt" content="ひっさんパズルのホーム画面と3匹のネコ" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="./"><img width="40" height="40" src="./assets/icon-192.png" alt="" />ひっさんパズル</a>
+        <nav aria-label="パンくず"><a href="./">ホーム</a>　›　練習カード</nav>
+        <h1>筆算・九九の練習カード</h1>
+        <p>教室やおうちで、次に練習する問題を渡せます。A4縦で印刷して、点線で4枚に切り分けてください。カードのQRコードを読むと、スマホやタブレットですぐに始められます。</p>
+        <div id="actions" hidden>
+          <label for="topic">印刷する内容</label>
+          <select id="topic">
+            <option value="mix">4種類を1枚ずつ</option>
+            <option value="practice">筆算ゲームを4枚</option>
+            <option value="multiply">掛け算を4枚</option>
+            <option value="divide">割り算を4枚</option>
+            <option value="kuku">九九表を4枚</option>
+            <option value="sheet">無料プリントを4枚</option>
+          </select>
+          <button id="print" type="button">A4で印刷</button>
+        </div>
+        <p class="hint">リンクで渡すときは、カード下のURLを長押し、または右クリックしてコピーできます。</p>
+      </header>
+      <div id="cards">
+        <article data-kind="practice">
+          <div class="badge"><strong>ひっさんパズル</strong>筆算ゲーム</div>
+          <div class="prompt"><h2>12 × 3 は？</h2><img src="./assets/rewards/characters/char045.webp" alt="キングニャン" width="88" height="88" /></div>
+          <p>光るマスに数字を入れてみよう。<br />コインをためると、ネコに会えるよ！</p>
+          <div class="qr"><img src="./assets/practice-qr.svg" alt="ゲームを開くQRコード" width="100" height="100" /><span>ゲームを始める<br /><small>無料・登録不要</small></span></div>
+          <a href="./">https://hissan-puzzle.pages.dev/</a>
+        </article>
+        <article data-kind="multiply">
+          <div class="badge"><strong>ひっさんパズル</strong>掛け算</div>
+          <div class="prompt"><h2>19 × 7 は？</h2><img src="./assets/rewards/characters/char009.webp" alt="えんぴつニャン" width="88" height="88" /></div>
+          <p>9 × 7 は 63。<br />小さく書いた「6」は、いつ足すのかな？</p>
+          <div class="qr"><img src="./assets/multiply-qr.svg" alt="掛け算の例題を開くQRコード" width="100" height="100" /><span>繰り上がりを練習<br /><small>無料・登録不要</small></span></div>
+          <a href="./seo-carry-multiplication">https://hissan-puzzle.pages.dev/seo-carry-multiplication</a>
+        </article>
+        <article data-kind="divide">
+          <div class="badge"><strong>ひっさんパズル</strong>割り算</div>
+          <div class="prompt"><h2>72 ÷ 3 は？</h2><img src="./assets/rewards/characters/char023.webp" alt="はかせニャン" width="88" height="88" /></div>
+          <p>7の中に3は何こ入る？<br />最初の数字をどこに書くか考えてみよう。</p>
+          <div class="qr"><img src="./assets/divide-qr.svg" alt="割り算の例題を開くQRコード" width="100" height="100" /><span>割り算の順番を見る<br /><small>無料・登録不要</small></span></div>
+          <a href="./seo-division-confusing">https://hissan-puzzle.pages.dev/seo-division-confusing</a>
+        </article>
+        <article data-kind="kuku">
+          <div class="badge"><strong>ひっさんパズル</strong>九九表</div>
+          <div class="prompt"><h2>7 × 6 は？</h2><img src="./assets/rewards/characters/char005.webp" alt="もりのニャン" width="88" height="88" /></div>
+          <p>7 × 5 は 35。あと7を足すといくつ？<br />九九表の7の段でたしかめよう。</p>
+          <div class="qr"><img src="./assets/kuku-qr.svg" alt="九九表を開くQRコード" width="100" height="100" /><span>九九表を開く<br /><small>無料・登録不要</small></span></div>
+          <a href="./kuku-table">https://hissan-puzzle.pages.dev/kuku-table</a>
+        </article>
+      </div>
+      <template id="worksheet">
+        <article data-kind="sheet">
+          <div class="badge"><strong>ひっさんパズル</strong>無料プリント</div>
+          <div class="prompt"><h2>今日の6問</h2><img src="./assets/rewards/characters/char011.webp" alt="まるつけニャン" width="88" height="88" /></div>
+          <p>掛け算、割り算、九九のどれにする？<br />紙でも画面でも、答え合わせができるよ。</p>
+          <div class="qr"><img src="./assets/sheet-qr.svg" alt="プリント作成を開くQRコード" width="100" height="100" /><span>練習問題をつくる<br /><small>無料・登録不要</small></span></div>
+          <a href="./print-practice">https://hissan-puzzle.pages.dev/print-practice</a>
+        </article>
+      </template>
+      <footer><a href="./print-practice">筆算・九九の無料プリント</a><a href="./parent-guide">保護者向けガイド</a><a href="./privacy">プライバシー</a></footer>
+    </main>
+    <script>
+      const cards = document.getElementById("cards");
+      const selector = document.getElementById("topic");
+      const defaults = [...cards.children];
+      const originals = [...defaults, document.getElementById("worksheet").content.firstElementChild];
+      function showCards() {
+        const selected = originals.find(card => card.dataset.kind === selector.value);
+        const set = selected ? Array(4).fill(selected) : defaults;
+        cards.replaceChildren(...set.map(card => card.cloneNode(true)));
+      }
+      selector.addEventListener("change", showCards);
+      document.getElementById("print").addEventListener("click", () => window.print());
+      document.getElementById("actions").hidden = false;
+      showCards();
+    </script>
+  </body>
+</html>

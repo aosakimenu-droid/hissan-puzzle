@@ -3,41 +3,54 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>筆算が苦手な小学生へ | 無料筆算パズルで掛け算・割り算練習</title>
-    <meta name="description" content="筆算が苦手な小学生向けに、掛け算の繰り上がり、割り算の筆算、九九穴埋めを1マスずつ練習できる無料筆算パズルを紹介します。" />
+    <title>筆算が苦手な小学生へ｜26×3でつまずく場所を見つける | ひっさんパズル</title>
+    <meta name="description" content="26×3を使って、九九・数字を書く場所・繰り上がりのどこで止まるかを確かめましょう。迷った手順に合わせて、次の練習を選べます。" />
     <link rel="canonical" href="https://hissan-puzzle.pages.dev/seo-hissan-weak" />
-    <link rel="stylesheet" href="parent-pages.css?v=6" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"筆算が苦手な小学生へ","inLanguage":"ja","educationalLevel":"小学生","isAccessibleForFree":true,"url":"https://hissan-puzzle.pages.dev/seo-hissan-weak"}</script>
+    <link rel="stylesheet" href="parent-pages.css?v=7" />
+    <link rel="icon" href="./assets/icon-192.png" />
+    <script src="./guide-quiz.js?v=1" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"筆算が苦手な時、どこから練習する？","inLanguage":"ja","educationalLevel":"小学生","isAccessibleForFree":true,"url":"https://hissan-puzzle.pages.dev/seo-hissan-weak","dateModified":"2026-12-26"}</script>
+    <meta property="og:image" content="https://hissan-puzzle.pages.dev/assets/practice-preview-v1.jpg" />
+    <meta property="og:image:alt" content="23×4の練習画面。オレンジのマスに繰り上がりを入力するところ" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:site_name" content="ひっさんパズル" />
     <meta property="og:url" content="https://hissan-puzzle.pages.dev/seo-hissan-weak" />
-    <meta property="og:title" content="筆算が苦手な小学生へ | 無料筆算パズルで掛け算・割り算練習" />
-    <meta property="og:description" content="筆算が苦手な小学生向けに、掛け算の繰り上がり、割り算の筆算、九九穴埋めを1マスずつ練習できる無料筆算パズルを紹介します。" />
+    <meta property="og:title" content="筆算が苦手な小学生へ｜26×3でつまずく場所を見つける | ひっさんパズル" />
+    <meta property="og:description" content="26×3を使って、九九・数字を書く場所・繰り上がりのどこで止まるかを確かめましょう。迷った手順に合わせて、次の練習を選べます。" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://hissan-puzzle.pages.dev/"},{"@type":"ListItem","position":2,"name":"筆算の学び方","item":"https://hissan-puzzle.pages.dev/parent-guide"},{"@type":"ListItem","position":3,"name":"筆算が苦手な子の練習","item":"https://hissan-puzzle.pages.dev/seo-hissan-weak"}]}</script>
   </head>
   <body>
-    <main class="page">
+    <main class="page guide-page">
       <nav class="nav"><a class="brand" href="./">ひっさんパズル</a><a class="home-link" href="./">アプリへ戻る</a></nav>
       <nav class="breadcrumbs" aria-label="パンくず"><a href="./">ホーム</a><span aria-hidden="true">›</span><a href="./parent-guide">筆算の学び方</a><span aria-hidden="true">›</span><span>筆算が苦手な子の練習</span></nav>
-      <header class="hero">
-        <p class="eyebrow">筆算が苦手な子へ</p>
-        <h1>「わからない」を、1マスずつ小さくします。</h1>
-        <p class="lead">筆算が苦手に見える時、計算そのものより「次にどこへ書くのか」で止まっていることがあります。ひっさんパズルは、入力する場所を順番に示しながら練習できる無料の筆算パズルです。</p>
-        <a class="cta" href="./">今すぐ練習をはじめる</a>
+      <header class="hero guide-hero">
+        <div class="guide-intro">
+          <p class="eyebrow">筆算が苦手な子へ <span>無料・登録不要</span></p>
+          <h1>筆算が苦手な時、どこから練習する？</h1>
+          <p class="lead">26×3を使って、九九・数字を書く場所・繰り上がりのどこで止まるかを確かめましょう。迷った手順に合わせて、次の練習を選べます。</p>
+          <div class="practice-starts"><a class="cta" href="./?practice=multiply&amp;example=26x3">26×3をゲームで練習</a></div>
+          <a class="sheet-link" href="./print-practice?practice=multiply&amp;level=2">繰り上がりのある掛け算のプリント6問・答え付き</a>
+        </div>
+        <div class="quiz-card" data-quiz="6×3">
+          <div class="quiz-top"><img src="./assets/characters/character-cheer.webp" width="68" height="68" alt="" /><strong>ここで1問！</strong></div>
+          <div id="quick-question"><span class="quiz-equation">26 × 3</span>最初に計算するのはどれ？</div>
+          <div class="quiz-choices" role="group" aria-labelledby="quick-question" hidden><button type="button" aria-pressed="false" data-hint="2は十の位。はじめは右の一の位に注目しよう。">2×3</button><button type="button" aria-pressed="false">6×3</button><button type="button" aria-pressed="false" data-hint="26は、十の位が2、一の位が6。まず一の位に3をかけよう。">2＋6</button></div>
+          <p class="quiz-feedback" role="status" aria-atomic="true"></p>
+          <details><summary>答えと考え方</summary><p>一の位の6から始めるよ。6×3＝18。8を書いて1を十の位に送ろう。</p></details>
+        </div>
       </header>
       <section>
-        <h2>苦手に見えやすい理由</h2>
-        <div class="grid three">
-          <div class="card"><strong>手順が多い</strong><p>掛け算も割り算も、途中でやることが何度も変わります。</p></div>
-          <div class="card"><strong>場所で迷う</strong><p>数字を書く位置がずれると、答えまで大きくずれてしまいます。</p></div>
-          <div class="card"><strong>間違い直しがつらい</strong><p>どこでずれたか見えないと、やり直しが重く感じます。</p></div>
-        </div>
+        <h2>26×3で、迷ったところを探そう</h2>
+        <p>ノートに26を書き、6の真下に3を書きます。途中で止まったら、そこだけ開いて確かめてみましょう。</p>
+        <details><summary>6×3がすぐに出てこない</summary><p>6×2＝12から、もう1つ6を足すと18。<a href="./kuku-table">九九表で6の段を確認</a>してから、同じ問題に戻ってみましょう。</p></details>
+        <details><summary>18をどこに書けばいいかわからない</summary><p>一の位の列には8だけを書きます。18の中の10は、十の位の計算に使うので、2の近くに小さく1をメモします。<a href="./seo-multiplication#worked-example">別の問題で数字の位置を見る</a></p></details>
+        <details><summary>答えが68になった</summary><p>2×3＝6まで計算できました。メモした1を足して7にすると、答えは78です。20×3＝60と6×3＝18を足しても78になります。<a href="./seo-carry-multiplication#practice">繰り上がりをもう少し練習する</a></p></details>
       </section>
       <section>
-        <h2>練習の考え方</h2>
-        <p>いきなり速く解く必要はありません。まずは、同じ順番で落ち着いて進めることが大切です。ひっさんパズルでは、オレンジのマスを順番に埋めていくことで、筆算の流れを体で覚えやすくしています。</p>
-        <p class="note">家庭では「何問できたか」だけでなく、「前より止まらずに進めたか」を見てあげると、子どもが続けやすくなります。</p>
+        <h2>割り算で手が止まったら</h2>
+        <p>九九が出てきても、書く位置や手順で迷うことがあります。<a href="./seo-division-confusing#steps">72÷3の筆算図</a>を横に置き、どの数字までノートと同じかを指でたどってみてください。</p>
       </section>
       <section>
         <h2>関連ページ</h2>

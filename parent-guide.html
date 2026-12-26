@@ -7,8 +7,13 @@
     <meta name="description" content="小学生の筆算を家庭で見守る方へ。掛け算・割り算のやり方、繰り上がり忘れ、商の位置、九九で止まる時など、困りごと別に例題と確認方法を選べます。無料の筆算練習にもつながります。" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://hissan-puzzle.pages.dev/parent-guide" />
-    <link rel="stylesheet" href="parent-pages.css?v=6" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"保護者向けガイド","inLanguage":"ja","about":"小学生の筆算練習","isAccessibleForFree":true,"url":"https://hissan-puzzle.pages.dev/parent-guide"}</script>
+    <link rel="stylesheet" href="parent-pages.css?v=7" />
+    <link rel="icon" href="./assets/icon-192.png" />
+    <script src="./guide-quiz.js?v=1" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"小学生の筆算、つまずき別の教え方","inLanguage":"ja","about":"小学生の筆算練習","isAccessibleForFree":true,"url":"https://hissan-puzzle.pages.dev/parent-guide","dateModified":"2026-12-26"}</script>
+    <meta property="og:image" content="https://hissan-puzzle.pages.dev/assets/practice-preview-v1.jpg" />
+    <meta property="og:image:alt" content="23×4の練習画面。オレンジのマスに繰り上がりを入力するところ" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:site_name" content="ひっさんパズル" />
@@ -18,19 +23,29 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://hissan-puzzle.pages.dev/"},{"@type":"ListItem","position":2,"name":"筆算の学び方","item":"https://hissan-puzzle.pages.dev/parent-guide"}]}</script>
   </head>
   <body>
-    <main class="page">
+    <main class="page guide-page">
       <nav class="nav" aria-label="ページ移動">
         <a class="brand" href="./">ひっさんパズル</a>
         <a class="home-link" href="./">アプリへ戻る</a>
       </nav>
 
       <nav class="breadcrumbs" aria-label="パンくず"><a href="./">ホーム</a><span aria-hidden="true">›</span><span>筆算の学び方</span></nav>
-      <header class="hero">
-        <p class="eyebrow">保護者向けガイド</p>
-        <h1>筆算が苦手な小学生を、家庭でやさしく支えるために。</h1>
-        <p class="lead">「何度教えても忘れる」「途中で手が止まる」というとき、子どもが努力不足とは限りません。</p>
-        <p class="lead">筆算は、数字を書く場所、計算の順番、途中で覚えておく数が重なるため、ひとつ迷うだけで全部が難しく見えてしまいます。</p>
-        <a class="cta" href="./">練習をはじめる</a>
+      <header class="hero guide-hero">
+        <div class="guide-intro">
+          <p class="eyebrow">保護者向けガイド <span>無料・登録不要</span></p>
+          <h1>小学生の筆算、つまずき別の教え方</h1>
+          <p class="lead">お子さんが手を止めたところから選べます。まずは例題で一緒に考えて、紙でやってみたい時は答え付きのプリントも使えます。</p>
+          <div class="practice-starts"><a class="cta" href="./?practice=multiply">掛け算 23×4</a><a class="sub-cta" href="./?practice=divide">割り算 84÷3</a><a class="sub-cta" href="./?practice=kuku">九九穴埋め</a></div>
+          <a class="sheet-link" href="./print-practice">筆算・九九のプリントを作る（6問・答え付き）</a>
+        </div>
+        <div class="quiz-card" data-quiz="1">
+          <div class="quiz-top"><img src="./assets/characters/character-cheer.webp" width="68" height="68" alt="" /><strong>ここで1問！</strong></div>
+          <div id="quick-question"><span class="quiz-equation">3 × 4 ＝ 12</span>10のまとまりは、いくつあるかな？</div>
+          <div class="quiz-choices" role="group" aria-labelledby="quick-question" hidden><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false" data-hint="2は10をとった残りだよ。12から10を何回とれるかな？">2</button><button type="button" aria-pressed="false" data-hint="10をひとまとめに数えるよ。12は10と2に分かれるね。">12</button></div>
+          <p class="quiz-feedback" role="status" aria-atomic="true"></p>
+          <details><summary>答えと考え方</summary><p>12は10が1つと、ばらが2つ。筆算で小さく書く1はこの10のことだよ。</p></details>
+        </div>
+        <nav class="lesson-index" aria-label="ガイドの目次"><a href="#how-to-title">例題で手順を確認</a><a href="#support">家庭での声かけ</a><a href="#trouble">困りごと別に探す</a></nav>
       </header>
 
       <section aria-labelledby="how-to-title">
@@ -43,43 +58,43 @@
       </section>
 
       <section>
-        <h2>つまずきに合わせて読む</h2>
+        <h2 id="support">家庭での声かけと練習の進め方</h2>
         <div class="grid">
           <a class="link-card" href="./seo-parent-hissan-reluctant"><strong>筆算を嫌がるとき</strong><span>「やりたくない」の裏にある不安と、家庭での声かけをまとめました。</span></a>
           <a class="link-card" href="./seo-parent-division-help"><strong>割り算の筆算で止まるとき</strong><span>上に書く、かける、ひく、おろす流れをやさしく整理します。</span></a>
           <a class="link-card" href="./seo-parent-carry-help"><strong>繰り上がりを忘れるとき</strong><span>小さく書いて、次の位で使う流れを見える形にします。</span></a>
           <a class="link-card" href="./seo-parent-kuku-division"><strong>九九は言えるのに使えないとき</strong><span>九九を「覚える」から「使う」練習へつなげます。</span></a>
           <a class="link-card" href="./seo-parent-math-home-study"><strong>算数が苦手な子の家庭学習</strong><span>短い時間で続けるための考え方をまとめました。</span></a>
-          <a class="link-card" href="./seo-summer-math-practice"><strong>夏休みの算数練習</strong><span>長い休みに無理なく続ける時間、声かけ、ごほうびの考え方です。</span></a>
+          <a class="link-card" href="./seo-summer-math-practice"><strong>夏休みの算数ドリル7日分</strong><span>1日1問、前の日の計算を使って次の問題に進めます。</span></a>
         </div>
       </section>
 
       <section>
-        <h2>筆算の困りごとから選ぶ</h2>
+        <h2 id="trouble">筆算の困りごとから選ぶ</h2>
         <div class="grid">
           <a class="link-card" href="./seo-division-confusing"><strong>割り算の筆算がわからない</strong><span>72÷3で書く位置とおろす手順、306÷3で商の0を確認します。</span></a>
           <a class="link-card" href="./seo-carry-multiplication"><strong>掛け算の筆算で繰り上がりを忘れる</strong><span>19×7が73になった時の見直し方と、練習3問を紹介します。</span></a>
           <a class="link-card" href="./seo-hissan-weak"><strong>筆算のどこが苦手か整理したい</strong><span>計算・手順・書く場所のどこで迷うかを見てみます。</span></a>
-          <a class="link-card" href="./seo-calculation-mistakes"><strong>筆算の計算ミスが多い</strong><span>繰り上がり・位のずれ・引く順番を確認します。</span></a>
-          <a class="link-card" href="./seo-kuku-usable"><strong>九九は言えるのに計算で使えない</strong><span>覚えた九九を、式の中で使う練習の考え方です。</span></a>
+          <a class="link-card" href="./seo-calculation-mistakes"><strong>筆算の計算ミスが多い</strong><span>繰り上がり・位のずれ・あまりを確認します。</span></a>
+          <a class="link-card" href="./seo-kuku-usable"><strong>九九は言えるのに文章題で使えない</strong><span>あめとふくろの図を使い、1つ分の数といくつ分かを見つけます。</span></a>
+          <a class="link-card" href="./kuku-table"><strong>覚えたい段だけ練習できる九九表</strong><span>1〜9の段で答えを隠して確認。選んだ段の3問にも挑戦できます。</span></a>
           <a class="link-card" href="./seo-kuku-fill"><strong>九九の穴埋め問題10問・答え付き</strong><span>4×□＝32など、左右の空欄を考える問題と解き方を確認できます。</span></a>
           <a class="link-card" href="./seo-free-practice"><strong>無料の筆算ゲームの内容・使い方</strong><span>実際の画面、タブレットでの操作、掛け算・割り算・九九の練習入口です。</span></a>
         </div>
       </section>
 
       <section>
-        <h2>家庭では「正解」より「次に何をするか」を見る</h2>
-        <p>筆算でつまずく子は、答えそのものよりも「次にどこへ書くのか」「どの数を使うのか」で迷っていることがよくあります。</p>
-        <p>そのため、いきなり答えを直すよりも、まずは「今はどのマスを考えているのかな」と一緒に見る方が、落ち着いて進めやすくなります。</p>
-        <div class="note">叱ってやり直すより、迷った場所を一緒に見つける。これだけで、子どもは次の1問に戻りやすくなります。</div>
+        <h2>ノートの途中で止まった時の聞き方</h2>
+        <p>まず「いま見ているのは、どの数字？」と聞き、指で示してもらいます。次は「この数字、どこで使うんだっけ？」。例えば23×4で3×4＝12まで出ていれば、「12のうち、一の位に残すのはどっち？」と一つに絞って聞けます。</p>
+        <p class="note">家でメモする位置や順番に迷ったら、学校で使っているノートを横に置いて、同じ書き方で試してみてください。</p>
       </section>
 
       <section>
         <h2>ひっさんパズルの使い方の目安</h2>
         <div class="grid three">
-          <div class="card"><strong>最初は5〜10分</strong><p>長くやるより、短く終わって「できた」で終える方が続きやすいです。</p></div>
-          <div class="card"><strong>1問ずつ見る</strong><p>オレンジのマスだけを順番にうめるので、途中の手順を追いやすくしています。</p></div>
-          <div class="card"><strong>ごほうびで続ける</strong><p>コインやガチャを使い、勉強が苦手な子でも次の1問に向かいやすくしています。</p></div>
+          <div class="card"><strong>終わりを決める</strong><p>「この1問まで」「5分で休憩」など、お子さんと一緒に決めてから始められます。</p></div>
+          <div class="card"><strong>一緒に1マスだけ</strong><p>ゲームでオレンジのマスを指し、紙の筆算ではどこに当たるか探してみましょう。</p></div>
+          <div class="card"><strong>コインとガチャ</strong><p>ゲームで問題を解くとコインがたまり、キャラクターを集められます。お金はかかりません。</p></div>
         </div>
       </section>
 

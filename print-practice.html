@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>筆算・九九の無料プリント作成｜掛け算・割り算・穴埋めの問題と答え | ひっさんパズル</title>
+    <meta name="description" content="小学生の掛け算と割り算の筆算、九九の穴埋めから6問を作成。繰り上がりやあまりの有無を選べます。A4の問題と答えを無料で印刷。タブレットでも答え合わせができます。登録不要。" />
+    <link rel="canonical" href="https://hissan-puzzle.pages.dev/print-practice" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="ひっさんパズル" />
+    <meta property="og:url" content="https://hissan-puzzle.pages.dev/print-practice" />
+    <meta property="og:title" content="筆算・九九の無料プリント作成｜問題と答えをA4で印刷" />
+    <meta property="og:description" content="掛け算・割り算・九九の穴埋めから6問。問題を入れ替えたり、同じ問題をリンクで渡したり、画面で答え合わせをしたりできます。" />
+    <meta name="theme-color" content="#fff8e8" />
+    <link rel="icon" type="image/png" href="./assets/icon-192.png" />
+    <link rel="stylesheet" href="./parent-pages.css?v=7" />
+    <link rel="stylesheet" href="./print-practice.css?v=1" />
+    <script defer src="./print-practice.js?v=1"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"筆算・九九の無料プリント作成","inLanguage":"ja","educationalLevel":"小学生","learningResourceType":"練習問題","teaches":["掛け算の筆算","割り算の筆算","九九の穴埋め"],"isAccessibleForFree":true,"url":"https://hissan-puzzle.pages.dev/print-practice"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://hissan-puzzle.pages.dev/"},{"@type":"ListItem","position":2,"name":"無料プリント","item":"https://hissan-puzzle.pages.dev/print-practice"}]}</script>
+    <meta property="og:image" content="https://hissan-puzzle.pages.dev/assets/home-preview-v2.jpg" />
+    <meta property="og:image:alt" content="ひっさんパズルのホーム画面と3匹のネコ" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <main class="page worksheet">
+      <nav class="nav screen"><a class="brand" href="./"><img src="./assets/icon-192.png" width="36" height="36" alt="" />ひっさんパズル</a><a class="home-link" href="./">ゲームであそぶ</a></nav>
+      <nav class="breadcrumbs screen" aria-label="パンくず"><a href="./">ホーム</a><span aria-hidden="true">›</span><span>無料プリント</span></nav>
+      <header class="sheet-intro screen">
+        <img src="./assets/rewards/characters/char005.webp" alt="もりのニャン" width="108" height="108" />
+        <div>
+          <h1>筆算・九九の無料プリント</h1>
+          <p>1枚に6問。紙に書いても、画面でといてもOK！</p>
+        </div>
+      </header>
+      <noscript><p>問題を作るには、ブラウザのJavaScriptを有効にしてください。<a href="./seo-kuku-fill">九九の穴埋め10問と答え</a>はそのまま読めます。</p></noscript>
+      <div id="builder" hidden>
+        <div class="sheet-controls screen">
+          <div class="picker" role="group" aria-label="練習の種類">
+            <button data-practice="multiply" aria-pressed="true">掛け算</button>
+            <button data-practice="divide" aria-pressed="false">割り算</button>
+            <button data-practice="kuku" aria-pressed="false">九九の穴埋め</button>
+          </div>
+          <div class="picker levels" role="group" aria-label="むずかしさ">
+            <button data-level="1" aria-pressed="true">繰り上がりなし</button>
+            <button data-level="2" aria-pressed="false">繰り上がりあり</button>
+          </div>
+          <div class="sheet-tools">
+            <button id="regenerate">別の6問にする</button>
+            <button id="copySheet">問題のリンクをコピー</button>
+            <button class="solid" id="printSheet">
+              <svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M6 7V3h12v4M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></svg>
+              A4で印刷
+            </button>
+          </div>
+          <p class="fine">1ページ目は問題、2ページ目は答え。入力した数字は印刷やリンクに含まれません。</p>
+          <p role="status" id="toolStatus"></p>
+          <input id="shareLink" aria-label="同じ6問を開くリンク" readonly hidden />
+        </div>
+        <section class="paper" aria-labelledby="sheetTitle">
+          <div class="sheet-heading">
+            <h2 id="sheetTitle"></h2>
+            <span class="print-only">　月　日　 なまえ　　　　　　　　　</span>
+            <span id="filled" class="screen"></span>
+          </div>
+          <p id="hint"></p>
+          <div id="questions"></div>
+          <div class="print-only paper-footer">
+            <div>ひっさんパズル　／　ゲームで練習しよう<br />https://hissan-puzzle.pages.dev/</div>
+            <img src="./assets/practice-qr.svg" alt="ひっさんパズルでゲームを開く" width="64" height="64" />
+          </div>
+          <div class="screen marking">
+            <button class="solid" id="checkSheet">答え合わせ</button>
+            <p id="score" role="status"></p>
+          </div>
+        </section>
+        <div class="solutions">
+          <h2 class="print-only" id="answerTitle"></h2>
+          <button class="screen" id="toggleKey" aria-controls="key" aria-expanded="false">答えと考え方を見る</button>
+          <ol id="key"></ol>
+        </div>
+        <div class="screen next-step">
+          <a class="cta" id="game" href="./?practice=multiply&amp;from=print-practice"></a>
+          <a class="exercise-link" id="guide" href="./seo-multiplication"></a>
+        </div>
+      </div>
+      <section class="screen">
+        <h2>おうちや教室での使い方</h2>
+        <p>掛け算は2けた×1けたの筆算で、繰り上がりの有無を選べます。割り算は2けた÷1けたで、割り切れる問題とあまりのある問題。九九は2〜5の段と6〜9の段に分けて、□に入る数を考えます。</p>
+        <details>
+          <summary>問題だけ印刷するには？</summary>
+          <p>「A4で印刷」を押し、印刷するページに「1」を指定してください。用紙はA4縦がおすすめです。印刷先に「PDFに保存」がある端末では、問題をファイルに残せます。</p>
+        </details>
+        <details>
+          <summary>家族や友だちと同じ問題をとくには？</summary>
+          <p>「問題のリンクをコピー」で作ったリンクを渡すと、別の端末でも同じ6問が開きます。入力した答えや正解数は相手に送られません。プリントはゲームのコインや学習記録の対象外です。</p>
+        </details>
+        <p>苦手なところが見つかったら、<a href="./seo-carry-multiplication">掛け算の繰り上がり</a>、<a href="./seo-division-confusing">割り算の手順</a>、<a href="./seo-kuku-fill">九九の穴埋め</a>の例題を一緒に見直してみましょう。</p>
+      </section>
+      <footer class="footer screen"><a href="./classroom">練習カードを印刷</a><a href="./parent-guide">保護者向けガイド</a><a href="./about">このサイトについて</a><a href="./privacy">プライバシー</a><a href="./contact">お問い合わせ</a></footer>
+    </main>
+  </body>
+</html>

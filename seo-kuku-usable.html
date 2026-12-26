@@ -3,45 +3,61 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>九九は言えるのに使えない小学生へ | 穴埋めで無料練習</title>
-    <meta name="description" content="九九は言えるのに計算で使えない小学生向けの練習です。穴埋め問題で、答えから考える力や九九を使う力を育てます。" />
+    <title>九九を文章題で使う練習｜あめの図と穴埋め問題 | ひっさんパズル</title>
+    <meta name="description" content="「1ふくろに何こ？」「何ふくろある？」の2つを見つけて、式を作ってみよう。おかしの数を使って、文章題と穴埋めを行ったり来たりします。" />
     <link rel="canonical" href="https://hissan-puzzle.pages.dev/seo-kuku-usable" />
-    <link rel="stylesheet" href="parent-pages.css?v=6" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"九九を使えるようにする練習","inLanguage":"ja","url":"https://hissan-puzzle.pages.dev/seo-kuku-usable"}</script>
+    <link rel="stylesheet" href="parent-pages.css?v=7" />
+    <link rel="icon" href="./assets/icon-192.png" />
+    <script src="./guide-quiz.js?v=1" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"九九を文章題で使う練習","inLanguage":"ja","url":"https://hissan-puzzle.pages.dev/seo-kuku-usable","dateModified":"2026-12-26"}</script>
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:site_name" content="ひっさんパズル" />
     <meta property="og:url" content="https://hissan-puzzle.pages.dev/seo-kuku-usable" />
-    <meta property="og:title" content="九九は言えるのに使えない小学生へ | 穴埋めで無料練習" />
-    <meta property="og:description" content="九九は言えるのに計算で使えない小学生向けの練習です。穴埋め問題で、答えから考える力や九九を使う力を育てます。" />
+    <meta property="og:title" content="九九を文章題で使う練習｜あめの図と穴埋め問題 | ひっさんパズル" />
+    <meta property="og:description" content="「1ふくろに何こ？」「何ふくろある？」の2つを見つけて、式を作ってみよう。おかしの数を使って、文章題と穴埋めを行ったり来たりします。" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://hissan-puzzle.pages.dev/"},{"@type":"ListItem","position":2,"name":"筆算の学び方","item":"https://hissan-puzzle.pages.dev/parent-guide"},{"@type":"ListItem","position":3,"name":"九九を使う練習","item":"https://hissan-puzzle.pages.dev/seo-kuku-usable"}]}</script>
+    <meta property="og:image" content="https://hissan-puzzle.pages.dev/assets/home-preview-v2.jpg" />
+    <meta property="og:image:alt" content="ひっさんパズルのホーム画面と3匹のネコ" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <main class="page">
+    <main class="page guide-page">
       <nav class="nav"><a class="brand" href="./">ひっさんパズル</a><a class="home-link" href="./">アプリへ戻る</a></nav>
       <nav class="breadcrumbs" aria-label="パンくず"><a href="./">ホーム</a><span aria-hidden="true">›</span><a href="./parent-guide">筆算の学び方</a><span aria-hidden="true">›</span><span>九九を使う練習</span></nav>
-      <header class="hero">
-        <p class="eyebrow">九九の次の練習</p>
-        <h1>九九は、言えるだけでなく使えると強くなります。</h1>
-        <p class="lead">九九を暗唱できても、問題の形が少し変わると止まることがあります。穴埋め練習では、答えから逆に考えたり、かくれた数を探したりしながら、九九を使う力を育てます。</p>
-        <a class="cta" href="./">九九穴埋めをはじめる</a>
+      <header class="hero guide-hero">
+        <div class="guide-intro">
+          <p class="eyebrow">九九の次の練習 <span>無料・登録不要</span></p>
+          <h1>九九を文章題で使う練習</h1>
+          <p class="lead">「1ふくろに何こ？」「何ふくろある？」の2つを見つけて、式を作ってみよう。おかしの数を使って、文章題と穴埋めを行ったり来たりします。</p>
+          <div class="practice-starts"><a class="cta" href="./?practice=kuku">九九の穴埋めゲームで遊ぶ</a></div>
+          <a class="sheet-link" href="./print-practice?practice=kuku">九九・2〜5の段のプリント6問・答え付き</a>
+        </div>
+        <div class="quiz-card" data-quiz="12">
+          <div class="quiz-top"><img src="./assets/characters/character-cheer.webp" width="68" height="68" alt="" /><strong>ここで1問！</strong></div>
+          <div id="quick-question"><span class="quiz-equation">4こずつ 3ふくろ</span>あめはぜんぶで何こ？</div>
+          <div class="quiz-choices" role="group" aria-labelledby="quick-question" hidden><button type="button" aria-pressed="false" data-hint="4＋3だと、あめの数とふくろの数を合わせているよ。4を3回足そう。">7</button><button type="button" aria-pressed="false">12</button><button type="button" aria-pressed="false" data-hint="4＋4＋4＋4は4ふくろ分。今回は3ふくろだね。">16</button></div>
+          <p class="quiz-feedback" role="status" aria-atomic="true"></p>
+          <details><summary>答えと考え方</summary><p>4＋4＋4＝12。1ふくろの数×ふくろの数で、4×3＝12だね。</p></details>
+        </div>
       </header>
       <section>
-        <h2>「使える九九」に近づく練習</h2>
-        <div class="grid three">
-          <div class="card"><strong>順番に思い出す</strong><p>4の段、8の段などを頭の中でたどります。</p></div>
-          <div class="card"><strong>答えから考える</strong><p>32になるかけ算を探すことで、九九を別の向きから使います。</p></div>
-          <div class="card"><strong>短く何度も解く</strong><p>1問が短いので、反復しながらリズムを作りやすいです。</p></div>
-        </div>
+        <h2>あめの数を図で見てみよう</h2>
+        <p>1ふくろに4こずつ。3ふくろあると、ぜんぶで何こ？</p>
+        <div class="sweet-bags" role="img" aria-label="あめが4こ入ったふくろが3つ。ぜんぶで12こ。"><span>● ●<br>● ●</span><span>● ●<br>● ●</span><span>● ●<br>● ●</span></div>
+        <p>1つ分の数は4。いくつ分かを数えると3。だから4×3＝12で、あめは12こです。</p>
+        <a class="exercise-link" href="./kuku-table">九九表で4×3のマスを選んで、丸の図と見くらべよう</a>
       </section>
       <section>
-        <h2>どんな子に向いているか</h2>
-        <p>九九は言えるのに、文章題や割り算になると不安になる子に向いています。かけ算の関係を自分で探す練習を入れることで、筆算や割り算にもつながる土台を作れます。</p>
+        <h2>同じ12こ、かくすところを変えたら？</h2>
+        <details><summary>1ふくろに4こずつで、ぜんぶで12こ。何ふくろ？</summary><p>4×□＝12。4、8、12と4ずつ数えると3回なので、3ふくろです。</p></details>
+        <details><summary>12こを3ふくろに同じ数ずつ。1ふくろに何こ？</summary><p>□×3＝12。3ふくろに1こずつ順番に入れると、4回でなくなります。1ふくろに4こです。</p></details>
+        <details><summary>1ふくろに3こずつ、4ふくろなら？</summary><p>3×4＝12。あめの数は同じ12こ。さっきと違うのは、1ふくろに入れる数と、ふくろの数だね。</p></details>
       </section>
       <section>
         <h2>関連ページ</h2>
         <div class="related">
-          <a class="link-card" href="./seo-kuku-fill"><strong>九九穴埋め練習</strong><span>アプリ内の練習内容を紹介します。</span></a>
+          <a class="link-card" href="./seo-kuku-fill"><strong>九九穴埋め練習</strong><span>10問の穴埋めに挑戦して、1問ずつ答えを確かめよう。</span></a>
           <a class="link-card" href="./seo-parent-kuku-division"><strong>九九と割り算の関係</strong><span>親向けにやさしく説明しています。</span></a>
           <a class="link-card" href="./seo-free-practice"><strong>無料で練習する</strong><span>インストールなしで使える練習ページです。</span></a>
         </div>

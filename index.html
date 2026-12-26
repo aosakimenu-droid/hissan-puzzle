@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>掛け算・割り算の筆算ゲーム｜無料・登録不要 | ひっさんパズル</title>
+    <title>筆算ゲーム・九九の穴埋め｜小学生の無料算数練習「ひっさんパズル」</title>
     <meta
       name="description"
-      content="掛け算・割り算の途中計算を、オレンジのマスに沿って1マスずつ練習する小学生向け無料ゲーム。繰り上がりや割り算の手順で迷う時に。登録・インストール不要で、タブレットの数字ボタンでも遊べます。"
+      content="掛け算の繰り上がりや割り算の筆算を、光るマスに沿って1けたずつ練習。九九は苦手な段から3問。解くとネコを集められる無料ゲームです。登録不要、タブレット対応。答え付きの算数プリントも作れます。"
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://hissan-puzzle.pages.dev/" />
@@ -14,23 +14,30 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:site_name" content="ひっさんパズル" />
-    <meta property="og:title" content="掛け算・割り算の筆算ゲーム｜1マスずつ無料練習" />
+    <meta property="og:title" content="ひっさんパズル｜筆算と九九を練習して、ネコを集めよう！" />
     <meta
       property="og:description"
-      content="掛け算・割り算の途中計算を、オレンジのマスに沿って順番に練習。無料・登録不要で、タブレットの数字ボタンからも遊べます。"
+      content="小学生向けの無料算数ゲーム。途中計算を1マスずつ、九九は好きな段から。登録不要で遊べます。"
     />
-    <meta property="og:image" content="https://hissan-puzzle.pages.dev/assets/practice-preview-v1.jpg" />
-    <meta property="og:image:alt" content="23×4の筆算で、繰り上がりを入力する場所と考え方を示す練習画面" />
+    <meta property="og:image" content="https://hissan-puzzle.pages.dev/assets/home-preview-v2.jpg" />
+    <meta property="og:image:alt" content="筆算をといて、ネコをあつめよう！ 12×3の問題とガチャで出会える3匹のネコ" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#fffaf1" />
+    <meta name="theme-color" content="#f9f8ef" />
     <meta name="msvalidate.01" content="9D66CB4332ED7491FA24DFD7DC56CEED" />
     <meta name="google-site-verification" content="7TQ9q4ZuUlLCsvgE9iTifmCu4NqHRTqEV0qFZP7REwU" />
-    <link rel="manifest" href="manifest.webmanifest?v=103" />
-    <link rel="stylesheet" href="styles.css?v=112" />
+    <link rel="manifest" href="manifest.webmanifest?v=104" />
+    <link rel="icon" href="./assets/icon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+    <link rel="preload" href="./assets/round-hp-v1.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=113" />
+    <link rel="stylesheet" href="lobby.css?v=1" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ひっさんパズル","alternateName":"筆算パズル","url":"https://hissan-puzzle.pages.dev/","inLanguage":"ja"}</script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
+        "url": "https://hissan-puzzle.pages.dev/",
+        "image": "https://hissan-puzzle.pages.dev/assets/home-preview-v2.jpg",
         "name": "ひっさんパズル",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Web browser",
@@ -47,41 +54,96 @@
     </script>
   </head>
   <body>
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h.5"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></symbol><symbol id="i-go" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h12v12H9z M5 15H3V3h12v2"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5-12 12-6 1z M13 6l5 5M4 15l5 5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></symbol></defs></svg>
     <main class="app-shell">
+      <p id="storageNotice" role="status" hidden></p>
       <section class="view app-home active" data-view="home" aria-label="ホーム">
-        <div class="hero-panel home-hub">
-          <div class="hero-copy">
-            <p class="eyebrow">ひっさんパズル</p>
-            <h1>筆算をといて、<span>キャラをあつめよう！</span></h1>
-            <p>かけ算・わり算・九九を、ひとマスずつ。<br>できたらコイン。100コインでガチャを1回！</p>
-            <ol class="home-play-loop" aria-label="あそび方"><li><b>1</b> 問題をとく</li><li><b>2</b> コインをためる</li><li><b>3</b> ガチャで仲間！</li></ol>
-            <div class="home-main-actions">
-              <button class="primary-button" type="button" id="tryOneProblem">1問あそんでコインをためる</button>
-              <button class="home-course-link" type="button" data-nav="courseSelect">練習の種類をえらぶ</button>
-            </div>
-            <p class="entry-note">無料・登録不要 ／ 迷ったらヒントも見られるよ</p>
+        <header class="lobby-bar">
+          <div class="lobby-brand"><img src="./assets/icon-192.png" alt="" width="54" height="54" />ひっさん<span>パズル</span></div>
+          <nav aria-label="学習メニュー">
+            <a href="./print-practice"><svg class="hp-icon"><use href="#i-print"/></svg>プリント</a>
+            <button type="button" data-nav="parent"><svg class="hp-icon"><use href="#i-book"/></svg>学習記録</button>
+          </nav>
+        </header>
+        <div class="forest">
+          <div class="forest-copy">
+            <div class="forest-tag"><span>無料</span> 登録なしで遊べる算数ゲーム</div>
+            <h1>筆算をといて、<br><em>ネコ</em>をあつめよう！</h1>
+            <p>かけ算・わり算・九九を、ひとマスずつ。<br>コインをためて、キャラガチャに挑戦！</p>
+            <button type="button" class="play-start" id="tryOneProblem"><svg class="hp-icon"><use href="#i-play"/></svg><span id="playLabel">まずは1問あそぶ</span></button>
+            <div class="day-strip" id="dayStrip" hidden><span id="todayDone"></span><progress id="dailyLearningProgress" max="3" value="0" aria-label="きょうの目標"></progress></div>
           </div>
-          <section class="home-gacha-card" aria-labelledby="home-gacha-title">
-            <p class="eyebrow">つぎは、どの子に会えるかな？</p>
-            <h2 id="home-gacha-title">コインでキャラガチャ</h2>
-            <div class="home-prize-showcase" aria-label="ガチャで出るキャラの一部">
-              <figure><img src="assets/rewards/characters/char005.png" alt="もりのニャン" width="112" height="112" /><figcaption>もりのニャン</figcaption></figure>
-              <figure><img src="assets/rewards/characters/char045.png" alt="キングニャン" width="112" height="112" /><figcaption>キングニャン</figcaption></figure>
-              <figure><img src="assets/rewards/characters/char050.png" alt="ロイヤルニャン" width="112" height="112" /><figcaption>ロイヤルニャン</figcaption></figure>
+          <div class="forest-friends" aria-label="ガチャで会えるネコたち">
+            <div class="forest-sum" id="forestSum" aria-hidden="true">12 × 3 = <b>？</b></div>
+            <div class="forest-cats">
+              <img class="cat-left" src="./assets/rewards/characters/char005.webp" width="360" height="360" alt="もりのニャン" />
+              <img class="cat-center" id="forestBuddy" src="./assets/rewards/characters/char050.webp" width="360" height="360" alt="ロイヤルニャン" fetchpriority="high" />
+              <img class="cat-right" src="./assets/rewards/characters/char023.webp" width="360" height="360" alt="はかせニャン" />
+              <svg class="glints" viewBox="0 0 500 270" fill="#ffdb53" stroke="#fffbed" stroke-width="2" aria-hidden="true">
+                <path d="M393 16q1 24 18 25-17 3-18 25-3-22-18-25 15-1 18-25Z M36 125q2 17 13 18-11 2-13 18-3-16-13-18 10-1 13-18Z M465 165q4 23 18 24-14 3-18 24-2-21-17-24 15-1 17-24Z"/>
+                <path fill="#fff" d="M429 40q1 11 9 12-8 2-9 12-2-10-9-12 7-1 9-12ZM161 90q2 12 9 13-7 2-9 13-2-11-9-13 7-1 9-13Z"/>
+              </svg>
             </div>
-            <p class="home-gacha-rule">全50種類。100コインで1回まわせるよ。</p>
-            <div class="home-coin-summary"><span>もっているコイン</span><strong id="homeCoinText">0コイン</strong></div>
-            <progress id="homeGachaProgress" value="0" max="100" aria-label="つぎのガチャまでのコイン"></progress>
-            <p id="homeGachaText" class="home-gacha-status" aria-live="polite">あと100コインでガチャ！</p>
-            <button class="ghost-button home-gacha-link" type="button" data-nav="gacha" id="homeGachaButton">ガチャとキャラを見る</button>
-          </section>
+            <button type="button" class="coin-pass" data-nav="gacha" id="homeGachaButton">
+              <span class="coin-icon" aria-hidden="true">★</span>
+              <span class="coin-read"><strong id="homeCoinText">0コイン</strong><progress id="homeGachaProgress" value="0" max="100" aria-label="ガチャまでのコイン"></progress></span>
+              <span class="pass-caption"><b id="homeGachaLabel">ガチャを見る</b><small id="homeGachaText">100コインで1回</small></span>
+              <svg class="hp-icon"><use href="#i-go"/></svg>
+            </button>
+          </div>
         </div>
-        <details class="home-parent-menu">
-          <summary>おうちの方へ・学習記録</summary>
-          <p>小学生の掛け算・割り算の途中計算を、順番に練習する無料ゲームです。コインとガチャはゲーム内のごほうびで、お金は使いません。</p>
-          <div class="home-parent-actions"><button class="ghost-button" type="button" data-nav="parent">学習記録・設定</button><button class="ghost-button" type="button" data-nav="review">ふくしゅう</button></div>
-          <nav class="home-guide-links" aria-label="使い方と筆算の解説"><a href="./parent-guide">保護者向けガイド・つまずき別の解説</a><a href="./seo-free-practice">無料ゲームの内容・使い方</a><a href="./seo-multiplication">掛け算の筆算のやり方</a><a href="./seo-division">割り算の筆算のやり方</a><a href="./seo-kuku-fill">九九穴埋め問題10問・答え付き</a></nav>
-        </details>
+
+        <div class="topic-title">
+          <h2><svg class="hp-icon"><use href="#i-pencil"/></svg>れんしゅうをえらぶ</h2>
+          <button type="button" data-nav="courseSelect">全コース<svg class="hp-icon"><use href="#i-go"/></svg></button>
+        </div>
+        <div class="topics">
+          <button type="button" data-home-course="multiplyForest">
+            <span class="topic-sign" aria-hidden="true">×</span>
+            <span><b>かけ算の筆算</b><small>2けた × 1けた</small></span><svg class="hp-icon"><use href="#i-go"/></svg>
+          </button>
+          <button type="button" data-home-course="divideRiver">
+            <span class="topic-sign" aria-hidden="true">÷</span>
+            <span><b>わり算の筆算</b><small>あまりなしから</small></span><svg class="hp-icon"><use href="#i-go"/></svg>
+          </button>
+          <button type="button" data-nav="tables">
+            <span class="topic-sign" aria-hidden="true">?</span>
+            <span><b>九九あなうめ</b><small>好きな段から</small></span><svg class="hp-icon"><use href="#i-go"/></svg>
+          </button>
+        </div>
+        <button type="button" class="retry-link" data-nav="review" id="homeReview" hidden>まちがえた問題をふくしゅう <svg class="hp-icon"><use href="#i-go"/></svg></button>
+        <section class="family" aria-label="保護者・先生向けの教材">
+          <div>
+            <h2>おうちの方・先生へ</h2>
+            <p>小学生の筆算で迷いやすい「次にどこへ書く？」を、オレンジのマスで案内します。時間制限はなく、ガチャに使うのは練習で集めたコインだけです。</p>
+            <a href="./parent-guide">学習の進め方と声かけ</a>
+          </div>
+          <nav aria-label="家庭学習のヒント">
+            <a href="./seo-carry-multiplication">掛け算の繰り上がりの書き方</a>
+            <a href="./seo-division-confusing">割り算の筆算の手順と商の位置</a>
+            <a href="./seo-kuku-fill">九九の穴埋め問題10問と答え</a>
+            <a href="./kuku-table">九九表で覚える・答えを隠す</a>
+            <a href="./print-practice">無料の算数プリントを作る</a>
+          </nav>
+          <div class="family-share">
+            <img loading="lazy" src="./assets/practice-qr.svg" width="108" height="108" alt="別の端末でひっさんパズルを開くQRコード">
+            <button type="button" data-copy="./"><svg class="hp-icon"><use href="#i-copy"/></svg>リンクをコピー</button>
+            <a href="./classroom">配布用の案内カード</a>
+          </div>
+        </section>
+        <noscript><p>ゲームにはJavaScriptが必要です。<a href="./seo-multiplication">掛け算</a>や<a href="./seo-division">割り算</a>の解き方はこのまま読めます。</p></noscript>
+      </section>
+
+      <section class="view table-picker" data-view="tables" aria-label="九九の段を選択">
+        <div class="page-nav"><button class="home-button" type="button" data-nav="home">ホームにもどる</button></div>
+        <div class="table-box">
+          <img src="./assets/rewards/characters/char023.webp" width="112" height="112" alt="はかせニャン">
+          <h2>どの段であそぶ？</h2>
+          <p>かくれた数を見つけよう。1回に3問だよ！</p>
+          <div class="table-buttons"><button type="button" data-table="1">1の段</button><button type="button" data-table="2">2の段</button><button type="button" data-table="3">3の段</button><button type="button" data-table="4">4の段</button><button type="button" data-table="5">5の段</button><button type="button" data-table="6">6の段</button><button type="button" data-table="7">7の段</button><button type="button" data-table="8">8の段</button><button type="button" data-table="9">9の段</button></div>
+          <button type="button" data-table="0" class="play-start">ぜんぶまぜて3問</button>
+          <a href="./kuku-table">九九表を見ながら覚える</a>
+        </div>
       </section>
 
       <section class="view gacha-view" data-view="gacha" aria-label="コインガチャ">
@@ -100,9 +162,9 @@
           <div class="gacha-character-stage" aria-label="ガチャで出会えるキャラ">
             <span class="gacha-stage-badge">全50種類の仲間たち</span>
             <div class="gacha-stage-cast">
-              <img class="stage-friend" src="./assets/rewards/characters/char005.png" alt="もりのニャン">
-              <img class="stage-star" src="./assets/rewards/characters/char050.png" alt="ロイヤルニャン">
-              <img class="stage-friend" src="./assets/rewards/characters/char045.png" alt="キングニャン">
+              <img loading="lazy" class="stage-friend" src="./assets/rewards/characters/char005.webp" alt="もりのニャン">
+              <img loading="lazy" class="stage-star" src="./assets/rewards/characters/char050.webp" alt="ロイヤルニャン">
+              <img loading="lazy" class="stage-friend" src="./assets/rewards/characters/char045.webp" alt="キングニャン">
             </div>
             <p>つぎは、どの子に会えるかな？</p>
             <span class="gacha-stage-cost">1回 <strong>100</strong> コイン</span>
@@ -135,14 +197,14 @@
       </section>
 
       <section class="view course-select-view" data-view="courseSelect" aria-label="コース選択">
-        <div class="page-nav"><button class="home-button" type="button" data-nav="challenge">問題にもどる</button></div>
+        <div class="page-nav"><button class="home-button" type="button" id="courseBack">ホームにもどる</button></div>
         <section class="course-select-hero">
           <div>
             <p class="eyebrow">コース選択</p>
             <h2 class="view-title">どの練習をする？</h2>
             <p>迷ったらレベルアップチャレンジ。自分で選ぶ時は、かけ算・わり算・九九あなうめから選べます。</p>
           </div>
-          <img class="character-avatar character-avatar-small" src="assets/characters/character-cheer.png" alt="" />
+          <img loading="lazy" class="character-avatar character-avatar-small" src="assets/characters/character-cheer.webp" alt="" />
         </section>
         <section class="course-category-grid" aria-label="練習コース">
           <section class="course-category featured">
@@ -193,12 +255,12 @@
         <section class="controls course-controls compact" aria-label="チャレンジコース">
           <div class="course-head">
             <div><p class="eyebrow">いまのコース</p><h2 id="activeCourseTitle">レベルアップチャレンジ</h2></div>
-            <div class="course-actions"><span id="sessionStatus" role="status"></span><button class="ghost-button" type="button" data-nav="home">ホームにもどる</button><button id="toggleCourses" class="ghost-button" type="button">コース変更</button></div>
+            <div class="course-actions"><span id="sessionStatus" role="status"></span><button class="ghost-button" type="button" data-nav="home">ホームにもどる</button><button class="ghost-button" id="playGacha" data-nav="gacha" hidden>ガチャへ</button><button id="toggleCourses" class="ghost-button" type="button">コース変更</button></div>
           </div>
         </section>
         <section class="workspace">
           <aside class="mission-panel" aria-label="コインのきろく">
-            <div class="mascot" aria-hidden="true"><img class="character-avatar character-avatar-small" src="assets/characters/character-main.png" alt="" /></div>
+            <div class="mascot" aria-hidden="true"><img loading="lazy" class="character-avatar character-avatar-small" src="assets/characters/character-main.webp" alt="" /></div>
             <h2>コインのきろく</h2>
             <p id="missionText">1問クリアで20コイン以上もらえます。</p>
             <div class="progress-track" aria-label="ガチャまでのコイン"><div id="missionProgress" class="progress-fill"></div></div>
@@ -225,7 +287,7 @@
             </div>
             <div id="problemArea" class="problem-area" aria-live="polite"></div>
             <div class="actions">
-              <button id="checkButton" class="primary-button" type="button">このマスを確認</button>
+              <button id="checkButton" hidden class="primary-button" type="button">このマスを確認</button>
               <button id="showAnswerButton" class="ghost-button" type="button">答えを見る</button>
             </div>
             <div id="feedback" class="feedback" aria-live="polite"></div>
@@ -259,11 +321,18 @@
           <div class="parent-summary-card"><p class="eyebrow">連続</p><strong id="parentStreak">0</strong><span>今のノーミス連続</span></div>
           <div class="parent-summary-card"><p class="eyebrow">現在地</p><strong id="parentFocusText">ぜんぶ</strong><span>おまかせの進み具合</span></div>
         </section>
+        <section class="parent-report-card week-summary" aria-labelledby="week-heading">
+          <h3 id="week-heading">この端末の7日間</h3>
+          <p id="weekText"></p>
+          <ol id="weekChart" aria-label="日本時間の日別クリア数"></ol>
+          <p class="mini-copy">同じブラウザを使う人の合計です。日にちの区切りは日本時間です。</p>
+        </section>
         <section class="parent-insight-grid" aria-label="学習の見守り">
           <section class="parent-report-card">
             <div class="report-head"><div><p class="eyebrow">苦手のヒント</p><h3>次に見てあげたいところ</h3></div><button id="parentReviewButton" class="ghost-button" type="button">復習へ</button></div>
             <p id="parentWeakPointText" class="parent-advice">まだ苦手記録はありません。</p>
             <div id="parentWeakList" class="weak-list"></div>
+            <a class="week-tip" id="parentTip" href="./parent-guide">家庭での練習の進め方</a>
           </section>
           <section class="parent-report-card"><p class="eyebrow">最近の学習</p><h3>解いた問題</h3><div id="historyList" class="history-list"></div></section>
         </section>
@@ -278,8 +347,10 @@
           </details>
           <form id="customForm" class="custom-form parent-custom-form">
             <div><p class="eyebrow">手作り問題</p><p class="mini-copy">練習したい式をそのまま入れられます。</p></div>
-            <label><span>式</span><input id="customExpression" type="text" inputmode="text" placeholder="例: 445×45 / 117÷9" /></label>
+            <label><span>式</span><input id="customExpression" type="text" maxlength="20" required inputmode="text" placeholder="例: 445×45 / 117÷9" /></label>
             <button class="ghost-button" type="submit">この問題で練習</button>
+            <button class="ghost-button" id="copyProblem" type="button">問題のリンクをコピー</button>
+            <p class="mini-copy" id="customNotice" role="status">かけ算は3けたまで、わり算は6けた÷2けたまで。リンクに含まれるのは式だけです。</p>
           </form>
           <details class="parent-box parent-reset-box">
             <summary>コイン・ガチャのリセット</summary>
@@ -299,6 +370,7 @@
         <span>ひっさんパズル</span>
         <nav aria-label="保護者向け情報">
           <a href="./parent-guide">保護者向けガイド</a>
+          <a href="./seo-free-practice">使い方</a>
           <a href="./about">運営者情報</a>
           <a href="./privacy">プライバシーポリシー</a>
           <a href="./contact">お問い合わせ</a>
@@ -310,7 +382,7 @@
     <div id="stageUpOverlay" class="stage-up-overlay" aria-live="polite" aria-hidden="true">
       <div class="stage-up-card">
         <div class="stage-up-glow" aria-hidden="true"></div>
-        <img class="character-avatar stage-up-character" src="assets/characters/character-happy.png" alt="" />
+        <img loading="lazy" class="character-avatar stage-up-character" src="assets/characters/character-happy.webp" alt="" />
         <p class="eyebrow">ステージアップ</p>
         <h2 id="stageUpTitle">新しいステージへ！</h2>
         <p id="stageUpText">ここから少しだけレベルアップします。</p>
@@ -327,6 +399,6 @@
       </div>
     </div>
     <script src="learning-usage.js?v=1"></script>
-    <script src="script.js?v=111"></script>
+    <script src="script.js?v=112"></script>
   </body>
 </html>

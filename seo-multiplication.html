@@ -6,8 +6,13 @@
     <title>掛け算の筆算のやり方｜23×4で繰り上がりを練習 | ひっさんパズル</title>
     <meta name="description" content="掛け算の筆算で繰り上がりを忘れる、書く場所で迷う小学生へ。23×4を例に、計算する手順と保護者の声かけを説明。同じ問題を無料・登録不要で練習できます。" />
     <link rel="canonical" href="https://hissan-puzzle.pages.dev/seo-multiplication" />
-    <link rel="stylesheet" href="parent-pages.css?v=6" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"掛け算の筆算練習","inLanguage":"ja","educationalLevel":"小学生","isAccessibleForFree":true,"url":"https://hissan-puzzle.pages.dev/seo-multiplication"}</script>
+    <link rel="stylesheet" href="parent-pages.css?v=7" />
+    <link rel="icon" href="./assets/icon-192.png" />
+    <script src="./guide-quiz.js?v=1" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"23×4で覚える掛け算の筆算","inLanguage":"ja","educationalLevel":"小学生","isAccessibleForFree":true,"url":"https://hissan-puzzle.pages.dev/seo-multiplication","dateModified":"2026-12-26"}</script>
+    <meta property="og:image" content="https://hissan-puzzle.pages.dev/assets/practice-preview-v1.jpg" />
+    <meta property="og:image:alt" content="23×4の練習画面。オレンジのマスに繰り上がりを入力するところ" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:site_name" content="ひっさんパズル" />
@@ -17,21 +22,30 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://hissan-puzzle.pages.dev/"},{"@type":"ListItem","position":2,"name":"筆算の学び方","item":"https://hissan-puzzle.pages.dev/parent-guide"},{"@type":"ListItem","position":3,"name":"掛け算の筆算のやり方","item":"https://hissan-puzzle.pages.dev/seo-multiplication"}]}</script>
   </head>
   <body>
-    <main class="page">
+    <main class="page guide-page">
       <nav class="nav"><a class="brand" href="./">ひっさんパズル</a><a class="home-link" href="./">アプリへ戻る</a></nav>
       <nav class="breadcrumbs" aria-label="パンくず"><a href="./">ホーム</a><span aria-hidden="true">›</span><a href="./parent-guide">筆算の学び方</a><span aria-hidden="true">›</span><span>掛け算の筆算のやり方</span></nav>
-      <header class="hero">
-        <p class="eyebrow">掛け算の筆算が苦手な小学生へ</p>
-        <h1>繰り上がりを、次の位で使う練習。</h1>
-        <p class="lead">「九九は言えるのに、筆算になると止まる」。まずは23×4で、一の位・繰り上がり・十の位を分けて確かめましょう。</p>
-        <a class="cta" href="./?practice=multiply&amp;from=multiplication-guide">23×4を1マスずつ練習する</a>
-        <p class="mini-copy">無料・登録不要。答えを見てから、同じ問題に再挑戦もできます。</p>
+      <header class="hero guide-hero">
+        <div class="guide-intro">
+          <p class="eyebrow">掛け算の筆算が苦手な小学生へ <span>無料・登録不要</span></p>
+          <h1>23×4で覚える掛け算の筆算</h1>
+          <p class="lead">まずは一の位の3×4から。12のうち、どの数字を答えに書き、どの数字を十の位に送るか、試してみよう。</p>
+          <div class="practice-starts"><a class="cta" href="./?practice=multiply&amp;example=23x4&amp;from=multiplication-guide">23×4をゲームで練習</a></div>
+          <a class="sheet-link" href="./print-practice?practice=multiply&amp;level=2">繰り上がりのある掛け算のプリント6問・答え付き</a>
+        </div>
+        <div class="quiz-card" data-quiz="1">
+          <div class="quiz-top"><img src="./assets/characters/character-cheer.webp" width="68" height="68" alt="" /><strong>ここで1問！</strong></div>
+          <div id="quick-question"><span class="quiz-equation">3×4＝12</span>十の位にくり上げる数は？</div>
+          <div class="quiz-choices" role="group" aria-labelledby="quick-question" hidden><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false" data-hint="2は一の位に書く数だよ。12の中に10はいくつあるかな？">2</button><button type="button" aria-pressed="false" data-hint="12を10と2に分けてみよう。10のまとまりはいくつ？">12</button></div>
+          <p class="quiz-feedback" role="status" aria-atomic="true"></p>
+          <details><summary>答えと考え方</summary><p>10が1つあるから、十の位に1を送るよ。2×4＋1＝9で、答えは92！</p></details>
+        </div>
       </header>
       <section aria-labelledby="worked-example">
         <p class="eyebrow">例題：2けた × 1けた</p>
         <h2 id="worked-example">23×4を、順番に解いてみよう</h2>
         <div class="worked-example">
-          <figure class="calculation-example"><pre aria-label="23かける4は92。十の位に1を繰り上げます。">  ¹
+          <figure class="calculation-example"><pre role="img" aria-label="23かける4は92。十の位に1を繰り上げます。">  ¹
   23
 ×  4
 ────
@@ -67,7 +81,7 @@
         <details><summary>繰り上がりの1は、なぜ足すの？</summary><p>3×4＝12のうち、10は十のまとまりが1つです。それを十の位で計算した8つのまとまりに合わせるため、8＋1にします。</p></details>
         <details><summary>2けた×2けたも練習できますか？</summary><p>はい。アプリのコース選択にある「二けた橋」で練習できます。まずは2けた×1けたの繰り上がりに慣れてから選べます。</p></details>
         <details><summary>タブレットでも使えますか？</summary><p>ブラウザで利用できます。縦向き・横向きに合わせて配置が変わり、画面内の数字ボタンで入力できます。</p></details>
-        <p class="mini-copy">更新日：2026年11月3日</p>
+        <p class="mini-copy">更新日：2026年12月26日</p>
       </section>
       <section>
         <h2>関連ページ</h2>
