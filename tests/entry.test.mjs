@@ -61,3 +61,31 @@ test("offline shell is bounded and includes the exact game assets",()=>{
   }
   assert.ok(bytes<900000, "Over 900 kB: "+bytes);
 });
+
+test("every printable problem opens the same exercise without the child's answer",()=>{
+  const worksheet = vm.createContext({});
+  vm.runInContext(readFileSync(new URL("print-practice.js",root),"utf8"), worksheet);
+  const context=vm.createContext({
+    document: {addEventListener(){},querySelector(){return null},querySelectorAll(){return[]}},
+    window:{addEventListener(){}},localStorage:{getItem(){return null}},URLSearchParams
+  });
+  vm.runInContext(helpers,context);
+  const route=new vm.Script(`{
+    function openCourse(key, options){ window.problem=options.problem }
+    function startCustom(problem){ window.problem=problem }
+    ${routes}
+  }`);
+  for(const topic of ["multiply","divide","kuku"]) for(const level of [1,2]) {
+    for(const q of worksheet.questionPool(topic,level)){
+      context.window.problem=null;
+      context.window.location=new URL(worksheet.lessonLink(topic,q),"https://hissan-puzzle.pages.dev/print-practice");
+      assert.equal(context.window.location.search,"");
+      route.runInContext(context);
+      const p=context.window.problem;
+      if(topic==="multiply")assert.deepEqual([p.top,p.bottom,p.answer],[q.a,q.b,q.a*q.b]);
+      if(topic==="divide")assert.deepEqual([p.dividend,p.divisor,p.quotient,p.remainder],[q.a,q.b,...q.answers, ...(level===1?[0]:[])]);
+      if(topic==="kuku")assert.deepEqual([p.left,p.missingSide,p.missing,p.product],[q.a,"right",q.b,q.a*q.b]);
+    }
+  }
+  for(const url of ["/#problem=0k3","/#problem=5k10","/#problem=00k1"])assert.equal(run(url).result,undefined);
+});

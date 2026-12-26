@@ -3114,7 +3114,11 @@ const practiceLink = practiceParams.get('practice');
 const tableKey = practiceParams.get("table");
 const shared = /^#problem=(\d{1,6})([xd])(\d{1,3})$/.exec(window.location.hash);
 const sharedProblem = shared && parseCustomProblem(shared[1] + (shared[2] === "x" ? "*" : "/") + shared[3]);
-if (sharedProblem) {
+const tableRetry = /^#problem=([1-9])k([1-9])$/.exec(window.location.hash);
+if (tableRetry) {
+  const table = Number(tableRetry[1]);
+  openCourse("multiplyFill", { table, problem:buildMultiplyFillProblem(table, Number(tableRetry[2]), "right") });
+} else if (sharedProblem) {
   startCustom(sharedProblem);
 } else if (practiceLink === 'kuku') {
   startTables(/^[1-9]$/.test(tableKey) ? Number(tableKey) : 0);

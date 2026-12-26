@@ -112,6 +112,8 @@ body { background: #fff9ec; }
 .next-step a { margin: 0; }
 @media screen {
   .print-only, #toggleKey[aria-expanded="false"] + #key { display: none; }
+  .exercise[data-mark="retry"] { padding-bottom: 54px; }
+  .exercise .mark a { display: grid; min-height: 44px; place-items: center; border-radius: 10px; background: #fff0c7; color: #834007; padding: 0 7px; font-size: clamp(.74rem, 3vw, .88rem); }
 }
 @media screen and (max-width: 720px) {
   .sheet-tools { display: grid; grid-template-columns: 1fr 1.4fr; }
@@ -139,7 +141,7 @@ body { background: #fff9ec; }
 
 @page { size: A4 portrait; margin: 14mm; }
 @media print {
-  .screen { display: none !important; }
+  .screen, #builder button, #builder a { display: none !important; }
   body, .worksheet, .paper, .solutions, .exercise {
     margin: 0;
     padding: 0;
@@ -157,7 +159,7 @@ body { background: #fff9ec; }
   .sheet-heading span { border-bottom: 1px solid; }
   #hint { font-size: 11pt; }
   #questions { grid-template-columns: 1fr 1fr; gap: 3mm; margin: 5mm 0 3mm; }
-  .exercise { height: 63mm; border: .3mm solid #aaa; font-size: 21pt; min-height: 0; }
+  .exercise { height: 63mm; border: .3mm solid #aaa; font-size: 21pt; min-height: 0; break-inside: avoid; }
   .exercise input { display: none; }
   .column-sum { width: 32mm; margin-bottom: 10mm; }
   .column-sum div { padding-right: 0; letter-spacing: .42em; }

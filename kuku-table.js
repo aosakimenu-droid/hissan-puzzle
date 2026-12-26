@@ -69,6 +69,8 @@
       });
     });
     game.href = `./?practice=kuku&table=${a}`;
+    find("#pdfRow").href = `./assets/kuku-puzzle.pdf#page=${a}`;
+    find("#pdfRow").textContent = `${a}の段のプリントを開く（PDF）`;
     game.textContent = `${a}の段で3問あそぶ`;
     explain();
   }

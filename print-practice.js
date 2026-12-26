@@ -44,6 +44,12 @@ function questionPool(topic, level) {
 // Share only the six pairs of operands. Accept a set only if every pair belongs to this level.
 function pairId({ a, b }) { return a * 10 + b; }
 
+// A separate tab keeps the original six questions and any work still in progress.
+function lessonLink(topic, { a, b }) {
+  const op = { multiply: "x", divide: "d", kuku: "k" }[topic];
+  return `./#problem=${a}${op}${b}`;
+}
+
 function chooseQuestions(topic, level, shared = "", previous = []) {
   const pool = questionPool(topic, level);
   if (/^\d{2,3}(-\d{2,3}){5}$/.test(shared)) {
@@ -151,9 +157,18 @@ function startPrintPractice() {
       if (result === "blank") blank++;
       card.dataset.mark = result;
       card.querySelector(".mark").textContent = { good: "○ せいかい！", blank: "まだだよ", retry: "もう一度！" }[result];
+      if (result === "retry") {
+        const link = document.createElement("a");
+        link.href = lessonLink(topic, questions[i]);
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "この問題をれんしゅう";
+        link.setAttribute("aria-label", `${i+1}問目をゲームで練習（別のタブ）`);
+        card.querySelector(".mark").replaceChildren(link);
+      }
     });
     byId("score").textContent = good === 6 ? "6問ぜんぶ正解！ よくできたね！" :
-      `${good}問正解！　${blank ? "あと" + blank + "問入れてみよう。" : "もう一度のところを見直そう。"}`;
+      `${good}問正解！　${blank ? "あと" + blank + "問入れてみよう。" : "オレンジの問題を見直そう。"}`;
   });
   toggle.addEventListener("click", () => setKey(toggle.getAttribute("aria-expanded") !== "true"));
   topicButtons.forEach(button => button.addEventListener("click", () => reset(button.dataset.practice, level)));

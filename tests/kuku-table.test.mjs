@@ -57,6 +57,7 @@ test('all 81 cells reveal the correct product, number of dots, last group, and g
     assert.equal(find('#dots').children.length, a * b);
     assert.equal(find('#dots').children.filter(dot => dot.className === 'last').length, a);
     assert.equal(find('#game').href, './?practice=kuku&table=' + a);
+    assert.equal(find('#pdfRow').href, './assets/kuku-puzzle.pdf#page=' + a);
   }
 });
 
