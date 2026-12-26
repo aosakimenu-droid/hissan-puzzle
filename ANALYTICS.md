@@ -4,7 +4,15 @@ Counts start at deployment in November 2026. No historical learning events can b
 
 `functions/api/learning-events.js` accepts only five event types with an enum problem kind and enum entry source. No answer, name, IP, full URL, persistent visitor ID or cookie is stored. Every individual event has an independent random UUID solely to make request retries idempotent. The server assigns a Tokyo calendar date, discards extra properties, purges events older than 90 days on the next event receipt, and offers no public read endpoint. Cloudflare platform request handling is separate from this application's stored event schema.
 
-Production Pages binding: `LEARNING_DB` → `hissan-puzzle-learning` (D1). Initial schema: `migrations/0001_learning_events.sql`. Use the authenticated Cloudflare D1 Console to read counts. The database is not exposed to visitors. `_routes.json` restricts Functions invocations to the event endpoint; all educational pages remain static.
+Production Pages binding: `LEARNING_DB` → `hissan-puzzle-learning` (D1). Initial schema: `migrations/0001_learning_events.sql`. Use the authenticated Cloudflare D1 Console to read counts. The database is not exposed to visitors. `_routes.json` restricts Functions invocations to the event endpoint and four sitemap paths. All educational pages remain static.
+
+## Sitemap diagnostics
+
+Apply `migrations/0002_sitemap_fetches.sql` once. The separate table records daily GET counts by sitemap path, advertised agent category and origin status code. It has no identifiers or joins to learning activity. Older rows expire on the next sitemap read after 30 calendar days. Only requests reaching the Pages function are observable. Agent names are self-reported. Compare with Search Console's sitemap report before interpreting the counts. An inspection request alone does not establish sitemap processing.
+
+```sql
+SELECT day, file, agent, status, hits FROM sitemap_fetches ORDER BY day DESC, file, agent, status;
+```
 
 ## Definitions
 
